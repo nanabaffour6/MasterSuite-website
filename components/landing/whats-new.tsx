@@ -1,37 +1,37 @@
-import { ShieldCheck, Users, FileSpreadsheet, LayoutDashboard, KeyRound, ListFilter } from 'lucide-react';
+import { ShieldCheck, Users, FileSpreadsheet, LayoutDashboard, ListFilter } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { MASTER_SUITE_BUILD } from '@/lib/site-config';
 
 const releaseHighlights = [
   {
-    title: 'Improved User Account Management',
-    body: 'Administrators can safely delete eligible user accounts while preserving historical records, audit information and important security protections.',
+    title: 'Improved Database Compatibility',
+    body: 'Enhanced support for verified older database structures, with stronger upgrade checks and diagnostic information when an upgrade cannot proceed safely.',
     icon: ShieldCheck,
   },
   {
-    title: 'Improved Staff Record Management',
-    body: 'Eligible staff records can be deleted safely without losing historical payroll and attendance information. Outstanding financial obligations remain protected.',
+    title: 'Faster Assessment Entry',
+    body: 'Press Enter to move to the next student in the same assessment column, or Shift + Enter to move back. Save only changed student scores for more efficient entry.',
+    icon: ListFilter,
+  },
+  {
+    title: 'Safer Concurrent Score Saving',
+    body: 'Improved protection against conflicting edits helps prevent teachers from accidentally overwriting newer assessment scores.',
     icon: Users,
   },
   {
-    title: 'Enhanced Terminal Broadsheets',
-    body: 'Improved terminal broadsheets display Class Assessment marks, Examination marks and Grades, with Excel export and A3 landscape PDF support for printing.',
+    title: 'Enhanced Terminal Reports',
+    body: 'Improved Preschool, Primary and JHS reports feature larger school logos, aligned student photographs, better spacing and cleaner printing.',
     icon: FileSpreadsheet,
   },
   {
-    title: 'More Accurate Dashboard Student Counts',
-    body: 'The dashboard displays the number of active students and updates when relevant records change. Class counts follow the selected academic year.',
+    title: 'Improved BECE Mock Result Slips',
+    body: 'Cleaner single-page result slips feature larger logos, aligned photographs where available, QR verification and improved table spacing without page numbers.',
+    icon: FileSpreadsheet,
+  },
+  {
+    title: 'Better Printing and Reliability',
+    body: 'Improved report preparation for individual and bulk printing, together with stronger database recovery protections and general reliability improvements.',
     icon: LayoutDashboard,
-  },
-  {
-    title: 'Secure Administrator Account Recovery',
-    body: 'Administrators can securely configure recovery codes to regain access to their accounts when needed, with additional account-security protections.',
-    icon: KeyRound,
-  },
-  {
-    title: 'Improved Staff Status Filtering',
-    body: 'The Staff module opens with All Staff selected by default. Administrators can filter staff by Active, Inactive, On Leave and any separately supported Exited status.',
-    icon: ListFilter,
   },
 ] as const;
 
