@@ -1,5 +1,6 @@
 'use client';
 
+import { LicenseButton } from '@/components/landing/license-request';
 import * as React from 'react';
 import { Download, Menu } from 'lucide-react';
 
@@ -37,7 +38,7 @@ export function Navbar() {
         </a>
 
         <div className="hidden items-center gap-4 lg:flex xl:gap-6">
-          {[...navItems, { href: '#request-license', label: 'Request License' }].map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -62,6 +63,7 @@ export function Navbar() {
           Download for Windows
         </a>
 
+        <LicenseButton className="ml-2 shrink-0 px-2 sm:px-4" />
         <Button
           type="button"
           variant="ghost"
@@ -88,7 +90,7 @@ export function Navbar() {
             </SheetDescription>
           </SheetHeader>
           <div className="flex flex-1 flex-col gap-2 p-5">
-            {[...navItems, { href: '#request-license', label: 'Request License' }].map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -98,6 +100,7 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
+            <LicenseButton onOpen={()=>setOpen(false)} className="mt-2 w-full" />
             <a
               href={MASTER_SUITE_DOWNLOAD_URL}
               data-download-platform="windows"
