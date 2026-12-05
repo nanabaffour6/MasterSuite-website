@@ -9,12 +9,12 @@ const style='w-full rounded-lg border border-[#A9BED4] bg-white p-3 text-[#062B5
 export function LicenseButton({className='',onOpen}:{className?:string;onOpen?:()=>void}){return <button type="button" onClick={()=>{onOpen?.();window.dispatchEvent(new Event('mastersuite:license'));}} className={'inline-flex items-center justify-center rounded-lg bg-[#087DE2] px-4 py-3 text-sm font-bold text-white shadow-md hover:bg-[#062B55] focus-visible:ring-2 focus-visible:ring-[#1688E8] '+className}>Request License</button>;}
 export function LicenseRequest(){
  const dialog=useRef<HTMLDialogElement>(null);
- useEffect(()=>{const open=()=>{if(dialog.current&&!dialog.current.open&&!busy){setRequestType('');setDone(false);setStatus('');dialog.current.showModal();}};window.addEventListener('mastersuite:license',open);return()=>window.removeEventListener('mastersuite:license',open);},[busy]);
 
  const [requestType,setRequestType]=useState('');
  const [status,setStatus]=useState('');
  const [busy,setBusy]=useState(false);
  const [done,setDone]=useState(false);
+ useEffect(()=>{const open=()=>{if(dialog.current&&!dialog.current.open&&!busy){setRequestType('');setDone(false);setStatus('');dialog.current.showModal();}};window.addEventListener('mastersuite:license',open);return()=>window.removeEventListener('mastersuite:license',open);},[busy]);
  async function submit(e:FormEvent<HTMLFormElement>){
  e.preventDefault(); if(busy||done)return;
  const data=Object.fromEntries(new FormData(e.currentTarget));
