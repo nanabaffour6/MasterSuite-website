@@ -27,6 +27,7 @@ export function FinalCTA() {
           Android APK · Preview/testing release · Compatible school Host
           required
         </p>
+        <a href="#request-license" className="mt-5 inline-flex rounded-lg border border-white px-5 py-3 font-bold text-white">Request License</a>
         <UpgradeNotice />
       </div>
     </section>
