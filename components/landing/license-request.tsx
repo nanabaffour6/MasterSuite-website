@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useRef, useEffect, type FormEvent } from 'react';
 
 const fields = [
  ['fullName','Full Name'],['schoolName','School Name'],['schoolId','School ID'],
@@ -6,7 +6,11 @@ const fields = [
  ['location','School Location (town, region, country)'],['machineId','Machine ID']
 ] as const;
 const style='w-full rounded-lg border border-[#A9BED4] bg-white p-3 text-[#062B55]';
+export function LicenseButton({className='',onOpen}:{className?:string;onOpen?:()=>void}){return <button type="button" onClick={()=>{onOpen?.();window.dispatchEvent(new Event('mastersuite:license'));}} className={'inline-flex items-center justify-center rounded-lg bg-[#087DE2] px-4 py-3 text-sm font-bold text-white shadow-md hover:bg-[#062B55] focus-visible:ring-2 focus-visible:ring-[#1688E8] '+className}>Request License</button>;}
 export function LicenseRequest(){
+ const dialog=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{const open=()=>{if(dialog.current&&!dialog.current.open)dialog.current.showModal();};window.addEventListener('mastersuite:license',open);return()=>window.removeEventListener('mastersuite:license',open);},[]);
+
  const [status,setStatus]=useState('');
  const [busy,setBusy]=useState(false);
  const [done,setDone]=useState(false);
@@ -21,9 +25,8 @@ export function LicenseRequest(){
  setDone(true);setStatus('Request received. Reference: '+result.reference+'. '+result.message);
  }catch(err){setStatus(err instanceof Error?err.message:'Unable to submit. Please contact support.');}finally{setBusy(false);}
  }
- return <section id="request-license" className="scroll-mt-24 bg-[#EFF8FF] px-4 py-14">
- <div className="mx-auto max-w-3xl rounded-2xl border border-[#DCE8F3] bg-white p-6 sm:p-10">
- <h2 className="text-3xl font-black text-[#062B55]">Request License</h2>
+ return <dialog ref={dialog} aria-labelledby="license-title" className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border border-[#DCE8F3] bg-white p-5 shadow-2xl backdrop:bg-[#062B55]/60 sm:p-8">
+ <div className="flex items-center justify-between gap-3"><h2 id="license-title" className="text-2xl font-black text-[#062B55]">Request License</h2><button type="button" aria-label="Close licence request" onClick={()=>dialog.current?.close()} className="rounded-lg px-3 py-2 text-2xl text-[#062B55] hover:bg-[#EFF8FF]">×</button></div>
  <p className="my-3 text-[#35516F]">MasterSuite is 100% FREE. No Subscription. No Monthly Fees. No Hidden Charges.</p>
  <p className="mb-5 text-[#35516F]">Complete the form below. Copy your Machine ID from the activation screen. Expected licence delivery: 0–1 hour after submission.</p>
  {!done&&<form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
@@ -37,5 +40,5 @@ export function LicenseRequest(){
  </form>}
  <p role="status" aria-live="polite" className="mt-4 text-[#062B55]">{status}</p>
  <p className="mt-4 text-sm text-[#35516F]">Need assistance? <a className="underline" href="mailto:support@mastersuiteapp.net">support@mastersuiteapp.net</a> · 020 949 2966</p>
- </div></section>;
+ </dialog>;
 }
