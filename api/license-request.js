@@ -9,8 +9,13 @@ export default async function handler(req,res){
  if(!d||typeof d!=='object'||Array.isArray(d)||d.website||d.confirmed!=='yes')return res.status(400).json({message:'Invalid request.'});
  const labels={fullName:'Full Name',schoolName:'School Name',schoolId:'School ID',position:'Position in School',email:'Email Address',phone:'Phone / WhatsApp Number',location:'School Location',machineId:'Machine ID',requestType:'Request Type',additional:'Additional Information'};
  const clean={};
- for(const k of Object.keys(labels)){const v=d[k]??'';if(typeof v!=='string'||v.length>(k==='additional'?1000:k==='email'?254:200)||(!v.trim()&&k!=='additional'))return res.status(400).json({message:'Please complete all required fields.'});clean[k]=v.trim();}
+ for(const k of Object.keys(labels)){const v=d[k]??'';if(typeof v!=='string'||v.length>(k==='additional'?1000:k==='email'?254:200)||(v.trim().length<(k==='additional'?10:k==='email'?5:3)))return res.status(400).json({message:'Please complete all required fields.'});clean[k]=v.trim();}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email)||!['New','Renewal','Transfer'].includes(clean.requestType)||!['Proprietor','Headteacher','Administrator','Teacher','Other'].includes(clean.position))return res.status(400).json({message:'Please check your email and selections.'});
+ const phone=clean.phone.replace(/[\s().-]/g,'');
+ if(!/^\+?\d{9,15}$/.test(phone)||/^(\d)\1+$/.test(phone.replace(/^\+/,'')))return res.status(400).json({message:'Enter a valid phone or WhatsApp number.'});
+ for(const k of ['fullName','schoolName','location'])if(!/\p{L}/u.test(clean[k])||/^(test|fake|unknown|none|n\/a|asdf|qwerty|xxx|abc)$/i.test(clean[k]))return res.status(400).json({message:'Please enter genuine name, school and location details.'});
+ if(/^(test|fake|unknown|none|n\/a|asdf|qwerty|xxx|abc|0+)$/i.test(clean.schoolId)||/^(test|fake|unknown|none|n\/a|asdf|qwerty|xxx|abc|0+)$/i.test(clean.machineId)||/@(?:example\.(?:com|net|org)|mailinator\.com|guerrillamail\.com|tempmail\.com)$/i.test(clean.email))return res.status(400).json({message:'Please use genuine school, machine and email details.'});
+ clean.email=clean.email.toLowerCase();clean.phone=phone;
  const hash=s=>createHash('sha256').update(s).digest('hex');
  const reference='MS-'+hash(JSON.stringify(clean)).slice(0,20).toUpperCase();
  const key='license:'+reference;
@@ -25,6 +30,8 @@ export default async function handler(req,res){
  const ip=String(req.headers['x-vercel-forwarded-for']||req.socket?.remoteAddress||'unknown');
  const rate=await redis('EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],3600) end; return n",1,'license:rate:'+hash(ip));
  if(rate>5)return res.status(429).json({message:'Too many requests. Please try again later.'});
+ const limits=[['email',clean.email,3],['phone',clean.phone,3],['machine',clean.machineId.toUpperCase().replace(/\s/g,''),3]];
+ for(const [kind,value,max] of limits){const n=await redis('EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],86400) end; return n",1,'license:rate:'+kind+':'+hash(value));if(n>max)return res.status(429).json({message:'Daily request limit reached. Please contact support.'});}
  const record={reference,submittedAt:new Date().toISOString(),status:'Awaiting processing',details:clean};
  const stored=await redis('SET',key,JSON.stringify(record),'NX','EX',2592000);
  if(!stored)return res.status(200).json({reference,message:'Request already recorded.'});
