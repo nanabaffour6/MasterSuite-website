@@ -1,3 +1,4 @@
+import { LicenseButton } from '@/components/landing/license-request';
 import { ActionButtons } from '@/components/landing/action-buttons';
 import {
   CurrentReleaseCard,
@@ -27,7 +28,7 @@ export function FinalCTA() {
           Android APK · Preview/testing release · Compatible school Host
           required
         </p>
-        <a href="#request-license" className="mt-5 inline-flex rounded-lg border border-white px-5 py-3 font-bold text-white">Request License</a>
+        <LicenseButton className="mt-5" />
         <UpgradeNotice />
       </div>
     </section>
