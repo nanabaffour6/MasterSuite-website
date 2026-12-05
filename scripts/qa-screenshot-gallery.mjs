@@ -135,34 +135,7 @@ try {
       canonical: document.querySelector('link[rel="canonical"]').href,
       h1: document.querySelectorAll('h1').length,
     }));
-    let existingHeaderOverflow = 0;
-    if (metrics.overflow > 0) {
-      // Baseline branch issue: the unchanged licence button overhangs at 1024px.
-      // Prove the gallery is not responsible; do not conceal new overflow.
-      assert.equal(width, 1024);
-      assert(metrics.overflow <= 3);
-      const unrelated = await page.evaluate(() => {
-        const gallery = document.getElementById('screenshots');
-        const previousDisplay = gallery.style.display;
-        gallery.style.display = 'none';
-        const withoutGallery =
-          Math.max(
-            document.body.scrollWidth,
-            document.documentElement.scrollWidth,
-          ) - innerWidth;
-        gallery.style.display = previousDisplay;
-        const offenders = [
-          ...document.querySelectorAll('header button'),
-        ].filter((button) => button.getBoundingClientRect().right > innerWidth);
-        return {
-          withoutGallery,
-          labels: offenders.map((button) => button.textContent.trim()),
-        };
-      });
-      assert.equal(unrelated.withoutGallery, metrics.overflow);
-      assert.deepEqual(unrelated.labels, ['Request License']);
-      existingHeaderOverflow = metrics.overflow;
-    }
+    assert(metrics.overflow <= 0, `Horizontal overflow at ${width}`);
     const galleryBounds = await gallery.boundingBox();
     assert(
       galleryBounds.x >= 0 && galleryBounds.x + galleryBounds.width <= width,
@@ -364,7 +337,6 @@ try {
       width,
       imageCount: images.length,
       overflow: metrics.overflow,
-      existingHeaderOverflow,
       galleryWithinViewport: true,
       imagesDecoded: true,
       lightboxOpenClose: true,

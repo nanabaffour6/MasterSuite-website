@@ -1,58 +1,85 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import * as config from '../lib/site-config.ts';
 
 const require = createRequire(import.meta.url);
-const {
-  chromium,
-} = require('C:/Users/BAFFOUR/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const qaRequire = process.env.MASTER_SUITE_QA_NODE_MODULES
+  ? createRequire(
+      path.join(process.env.MASTER_SUITE_QA_NODE_MODULES, 'package.json'),
+    )
+  : require;
+const { chromium } = qaRequire('playwright');
 
-const outputDir = path.resolve(process.env.MASTER_SUITE_QA_OUTPUT ?? 'previews');
+const outputDir = path.resolve(
+  process.env.MASTER_SUITE_QA_OUTPUT ?? 'previews',
+);
 fs.mkdirSync(outputDir, { recursive: true });
 
-const viewports = [320, 375, 390, 430, 768, 1024, 1280, 1440];
+const viewports = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
 const previewUrl =
   process.env.MASTER_SUITE_PREVIEW_URL ?? 'http://127.0.0.1:3000/';
-const expectedDownloadUrl =
-  'https://drive.google.com/file/d/12ar-cWpkE1w8jsaBsN4ZaLCDfk0tjVod/view?usp=sharing';
-const expectedAndroidUrl =
-  'https://drive.google.com/file/d/17AB1PbOqkMfazrQ9T8QH8tlI_vAjuDPZ/view?usp=sharing';
-const expectedDemoUrl = 'https://youtu.be/O2poPsuxCUA';
-const expectedWhatsAppUrl =
-  'https://wa.me/233209492966?text=Hello%2C%20I%20am%20interested%20in%20MasterSuite%20for%20my%20school.';
+const expectedDownloadUrl = config.MASTER_SUITE_DOWNLOAD_URL;
+const expectedAndroidUrl = config.MASTER_SUITE_COMPANION_DOWNLOAD_URL;
+const expectedDemoUrl = config.MASTER_SUITE_DEMO_URL;
+const expectedWhatsAppUrl = config.MASTER_SUITE_WHATSAPP_URL;
 const officialLogoPath = '/assets/mastersuite-logo.png';
 const expectedRelease = {
-  version: '1.0.2',
-  build: '2026.10.17.01',
-  channel: 'Stable',
-  releaseDate: '17 October 2026',
+  version: config.MASTER_SUITE_VERSION,
+  build: config.MASTER_SUITE_BUILD,
+  channel: config.MASTER_SUITE_CHANNEL,
+  releaseDate: config.MASTER_SUITE_RELEASE_DATE,
 };
-const expectedSiteUrl = 'https://www.mastersuiteapp.net/';
-const expectedTitle =
-  'MasterSuite | Free School Management Software for Schools';
+const expectedSiteUrl = config.MASTER_SUITE_SITE_URL;
+const seoSource = fs.readFileSync(
+  new URL('../lib/site-seo.ts', import.meta.url),
+  'utf8',
+);
+const expectedTitle = seoSource.match(
+  /export const SITE_TITLE\s*=\s*'([^']+)'/,
+)?.[1];
+const expectedDescription = seoSource.match(
+  /export const SITE_DESCRIPTION\s*=\s*'([^']+)'/,
+)?.[1];
+if (!expectedTitle || !expectedDescription)
+  throw new Error('Missing current SEO metadata');
+// Compare rendered copy/order against the current source without changing it.
 const expectedHighlights = [
-  'Administrator password recovery helps authorised school administrators regain access.',
-  'Automatic Ghana PAYE calculation with the latest statutory rates.',
-  'Optional Manual PAYE mode for customised tax schedules.',
-  'Improved Academic Year editing.',
-  'Stronger desktop security and safer navigation.',
-  'Improved Windows application branding and icons.',
-  'Better stability and reliability.',
-  'General bug fixes and performance improvements.',
-];
+  ...fs
+    .readFileSync(
+      new URL('../components/landing/whats-new.tsx', import.meta.url),
+      'utf8',
+    )
+    .matchAll(/body:\s*'((?:\\.|[^'\\])*)'/g),
+].map((match) => match[1].replace(/\\'/g, "'"));
+const expectedScreenshots = [
+  ...fs
+    .readFileSync(
+      new URL('../components/landing/screenshot-gallery.tsx', import.meta.url),
+      'utf8',
+    )
+    .matchAll(/title:\s*'([^']+)'/g),
+].map((match) => match[1]);
+if (!expectedHighlights.length || expectedScreenshots.length !== 6)
+  throw new Error('Missing release copy or approved gallery data');
 const browser = await chromium.launch({
   headless: true,
-  executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  ...(process.env.MASTER_SUITE_QA_BROWSER
+    ? { executablePath: process.env.MASTER_SUITE_QA_BROWSER }
+    : {}),
 });
 const results = [];
 
 async function newPage(options) {
   const page = await browser.newPage(options);
   const fixture = process.env.MASTER_SUITE_QA_ANALYTICS_FIXTURE;
-  if (fixture && ['localhost', '127.0.0.1'].includes(new URL(previewUrl).hostname)) {
-    await page.route('**/_vercel/insights/script.js', (route) => route.fulfill({
-      contentType: 'application/javascript', body: fs.readFileSync(fixture, 'utf8'),
-    }));
+  if (['localhost', '127.0.0.1'].includes(new URL(previewUrl).hostname)) {
+    await page.route('**/_vercel/insights/script.js', (route) =>
+      route.fulfill({
+        contentType: 'application/javascript',
+        body: fixture ? fs.readFileSync(fixture, 'utf8') : '',
+      }),
+    );
   }
   return page;
 }
@@ -155,7 +182,9 @@ for (const width of viewports) {
   }));
 
   const softwareSchema = metrics.metadata.schema?.['@graph']?.find(
-    (entry) => entry['@type'] === 'SoftwareApplication' && entry.operatingSystem === 'Windows',
+    (entry) =>
+      entry['@type'] === 'SoftwareApplication' &&
+      entry.operatingSystem === 'Windows',
   );
 
   const visibleOfficialLogos = await page
@@ -202,7 +231,8 @@ for (const width of viewports) {
     });
     await page.getByLabel('Open navigation menu').click();
     const mobileMenuLogoVisible = await page
-      .locator(`nav img[src="${officialLogoPath}"]`)
+      .getByRole('dialog')
+      .locator(`img[src="${officialLogoPath}"]`)
       .evaluateAll((images) =>
         images.some((image) => {
           const rect = image.getBoundingClientRect();
@@ -240,11 +270,11 @@ for (const width of viewports) {
     await page.getByLabel('Show next screenshot').click();
     const nextTitle =
       (await page.locator('[data-lightbox-title]').textContent()) ===
-      'Module Launcher';
+      expectedScreenshots[1];
     await page.getByLabel('Show previous screenshot').click();
     const previousTitle =
       (await page.locator('[data-lightbox-title]').textContent()) ===
-      'Module Launcher';
+      expectedScreenshots[0];
     await page.screenshot({
       path: path.join(outputDir, 'mastersuite-lightbox-1024.png'),
       fullPage: false,
@@ -266,7 +296,10 @@ for (const width of viewports) {
       metrics.downloadLinks.length > 0 &&
       metrics.downloadLinks.every(
         (link) =>
-          link.href === (link.platform === 'android' ? expectedAndroidUrl : expectedDownloadUrl) &&
+          link.href ===
+            (link.platform === 'android'
+              ? expectedAndroidUrl
+              : expectedDownloadUrl) &&
           link.target === '_blank' &&
           link.rel?.includes('noopener') &&
           link.rel?.includes('noreferrer'),
@@ -281,8 +314,8 @@ for (const width of viewports) {
           link.rel?.includes('noreferrer'),
       ),
     supportValid:
-      metrics.support.mailto === 'mailto:bafcreativegh@gmail.com' &&
-      metrics.support.tel === 'tel:+233209492966' &&
+      metrics.support.mailto === config.MASTER_SUITE_SUPPORT_MAILTO &&
+      metrics.support.tel === config.MASTER_SUITE_SUPPORT_TEL &&
       metrics.support.whatsapp === expectedWhatsAppUrl,
     releaseValid:
       [metrics.release.hero, metrics.release.finalCta].every(
@@ -310,11 +343,11 @@ for (const width of viewports) {
       metrics.metadata.ogUrl === expectedSiteUrl &&
       metrics.metadata.ogTitle === expectedTitle &&
       metrics.metadata.twitterTitle === expectedTitle &&
-      !metrics.metadata.description.includes('1.0.1') &&
+      metrics.metadata.description === expectedDescription &&
       softwareSchema?.downloadUrl === expectedDownloadUrl &&
       softwareSchema?.softwareVersion ===
         `${expectedRelease.version} (Build ${expectedRelease.build})` &&
-      softwareSchema?.dateModified === '2026-10-17' &&
+      softwareSchema?.dateModified === config.MASTER_SUITE_RELEASE_DATE_ISO &&
       softwareSchema?.offers?.price === '0' &&
       softwareSchema?.operatingSystem === 'Windows',
     internalLinksValid: metrics.brokenAnchors.length === 0,
@@ -324,7 +357,9 @@ for (const width of viewports) {
         (highlight, index) => highlight === expectedHighlights[index],
       ),
     freePositioningValid: metrics.bodyText.includes('100% Free'),
-    companionPreviewValid: /MasterSuite Companion/.test(metrics.bodyText) && /preview\/testing release/i.test(metrics.bodyText),
+    companionPreviewValid:
+      /MasterSuite Companion/.test(metrics.bodyText) &&
+      /preview\/testing release/i.test(metrics.bodyText),
     runtimeErrors,
   });
 
@@ -367,7 +402,9 @@ results.push({
     crawlable.release.includes(expectedRelease.build) &&
     crawlable.highlights === expectedHighlights.length &&
     crawlable.links.length > 0 &&
-    crawlable.links.every((link) => link === expectedDownloadUrl || link === expectedAndroidUrl),
+    crawlable.links.every(
+      (link) => link === expectedDownloadUrl || link === expectedAndroidUrl,
+    ),
   robotsValid:
     robotsResponse.status() === 200 &&
     robots.includes('Allow: /') &&
@@ -407,7 +444,7 @@ const failed = results.some(
     Object.values(result).some((value) => value === false) ||
     (result.overflow !== undefined && result.overflow > 0) ||
     (result.screenshotButtons !== undefined &&
-      result.screenshotButtons !== 1) ||
+      result.screenshotButtons !== expectedScreenshots.length) ||
     (result.runtimeErrors?.length ?? 0) > 0 ||
     (result.lightbox && Object.values(result.lightbox).some((value) => !value)),
 );

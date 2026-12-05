@@ -1,0 +1,5 @@
+# Test-only Redis/Lua emulator. Not a website or Vercel dependency.
+fakeredis[lua]==2.41.0
+lupa==2.8
+redis==8.2.0
+sortedcontainers==2.4.0
