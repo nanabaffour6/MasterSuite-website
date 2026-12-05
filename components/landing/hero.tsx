@@ -1,3 +1,4 @@
+import { LicenseButton } from '@/components/landing/license-request';
 import { CheckCircle2 } from 'lucide-react';
 
 import { ActionButtons } from '@/components/landing/action-buttons';
@@ -52,7 +53,7 @@ export function Hero() {
             </p>
             <div className="hidden lg:block">
               <ActionButtons className="mt-7" />
-              <a href="#request-license" className="mt-3 inline-block font-bold text-[#087DE2] underline">Request License</a>
+              <LicenseButton className="mt-3 w-full sm:w-auto" />
               <ReleaseLine className="mt-3" />
               <div className="mt-6">
                 <TrustIndicators />
@@ -63,7 +64,7 @@ export function Hero() {
         </div>
         <div className="lg:hidden">
           <ActionButtons className="mt-6" fullWidth />
-          <a href="#request-license" className="mt-3 inline-block font-bold text-[#087DE2] underline">Request License</a>
+          <LicenseButton className="mt-3 w-full sm:w-auto" />
           <ReleaseLine className="mt-3" />
           <div className="mt-5">
             <TrustIndicators />
