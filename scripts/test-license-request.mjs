@@ -509,3 +509,13 @@ void test('zero identifiers are rejected while current and legacy identifier for
     }).valid,
   );
 });
+
+void test('legacy School IDs may contain only letters; formatting is not identity verification', () => {
+  for (const schoolId of ['ABC', 'ST-MARYS', 'ADOM'])
+    assert(validateLicenseDetails({ ...valid, schoolId }).valid, schoolId);
+  for (const schoolId of ['UNKNOWN', 'FAKE', 'SCHOOL-ID'])
+    assert(
+      validateLicenseDetails({ ...valid, schoolId }).errors.schoolId,
+      schoolId,
+    );
+});
