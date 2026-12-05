@@ -92,7 +92,7 @@ export function siteSeoPlugin(): Plugin {
       });
 
       try {
-        // Do not publish old captures containing school/account/financial information.
+        // Exclude legacy PNG captures. Gallery WebPs contain anonymized demo data.
         const assetsPath = path.resolve(
           config.root,
           config.build.outDir,
@@ -100,7 +100,7 @@ export function siteSeoPlugin(): Plugin {
         );
         for (const filename of await readdir(assetsPath)) {
           if (
-            /^mastersuite-(fees-finance|staff-payroll|student-management)\.(png|webp)$/.test(
+            /^mastersuite-(fees-finance|staff-payroll|student-management)\.png$/.test(
               filename,
             )
           ) {

@@ -27,6 +27,41 @@ const screenshots = [
     width: 1907,
     height: 841,
   },
+  {
+    title: 'Student Management',
+    src: '/assets/mastersuite-student-management.webp',
+    alt: 'MasterSuite Student Management dashboard with fictional enrolment totals and class population charts',
+    width: 1908,
+    height: 1004,
+  },
+  {
+    title: 'Assessment & Results',
+    src: '/assets/mastersuite-assessment-results.webp',
+    alt: 'MasterSuite Assessment and Results workspace showing assessment setup, marks entry and academic reporting tools',
+    width: 1900,
+    height: 994,
+  },
+  {
+    title: 'Fees & Finance',
+    src: '/assets/mastersuite-fees-finance.webp',
+    alt: 'MasterSuite Fees and Finance overview with fictional fee totals and 85 percent collection progress',
+    width: 1908,
+    height: 997,
+  },
+  {
+    title: 'Staff & Payroll',
+    src: '/assets/mastersuite-staff-payroll.webp',
+    alt: 'MasterSuite Staff and Payroll dashboard with fictional staff totals, payroll amounts and deduction charts',
+    width: 1908,
+    height: 1008,
+  },
+  {
+    title: 'Communications',
+    src: '/assets/mastersuite-communications.webp',
+    alt: 'MasterSuite Communications message composer with SMS, WhatsApp and email channels and fictional messaging statistics',
+    width: 1892,
+    height: 1010,
+  },
 ];
 
 export function ScreenshotGallery() {
@@ -64,8 +99,12 @@ export function ScreenshotGallery() {
                 A Closer Look at MasterSuite
               </h2>
               <p className="mt-3 max-w-xl text-base leading-7 text-[#526B85] sm:text-lg">
-                Explore the real MasterSuite Module Launcher. Open the preview
-                for a closer look at the school management modules.
+                Explore MasterSuite&apos;s school management modules, from student
+                records and academic assessments to school finances, payroll and
+                communications. Select any screenshot for a closer look.
+              </p>
+              <p className="mt-3 text-sm leading-6 text-[#526B85]">
+                Screenshots contain fictional demonstration data.
               </p>
             </div>
 
@@ -119,7 +158,18 @@ export function ScreenshotGallery() {
           if (!open) setActiveIndex(null);
         }}
       >
-        <DialogContent className="max-h-[calc(100vh-1.5rem)] max-w-[calc(100vw-1.5rem)] gap-3 overflow-hidden rounded-[10px] border border-white/20 bg-white p-3 shadow-[0_28px_80px_rgb(0_0_0/28%)] sm:max-w-[min(94vw,1320px)]">
+        <DialogContent
+          className="max-h-[calc(100vh-1.5rem)] max-w-[calc(100vw-1.5rem)] gap-3 overflow-hidden rounded-[10px] border border-white/20 bg-white p-3 shadow-[0_28px_80px_rgb(0_0_0/28%)] sm:max-w-[min(94vw,1320px)]"
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowLeft') {
+              event.preventDefault();
+              showPrevious();
+            } else if (event.key === 'ArrowRight') {
+              event.preventDefault();
+              showNext();
+            }
+          }}
+        >
           <div className="flex items-center justify-between gap-3 pr-10">
             <div>
               <DialogTitle
@@ -130,7 +180,8 @@ export function ScreenshotGallery() {
               </DialogTitle>
               <DialogDescription className="sr-only">
                 Large MasterSuite product screenshot. Use previous and next
-                buttons to inspect the gallery.
+                buttons or the left and right arrow keys to inspect the gallery.
+                Press Escape to close.
               </DialogDescription>
             </div>
           </div>
