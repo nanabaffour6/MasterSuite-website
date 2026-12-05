@@ -37,7 +37,7 @@ export function Navbar() {
         </a>
 
         <div className="hidden items-center gap-4 lg:flex xl:gap-6">
-          {navItems.map((item) => (
+          {[...navItems, { href: '#request-license', label: 'Request License' }].map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -88,7 +88,7 @@ export function Navbar() {
             </SheetDescription>
           </SheetHeader>
           <div className="flex flex-1 flex-col gap-2 p-5">
-            {navItems.map((item) => (
+            {[...navItems, { href: '#request-license', label: 'Request License' }].map((item) => (
               <a
                 key={item.href}
                 href={item.href}
