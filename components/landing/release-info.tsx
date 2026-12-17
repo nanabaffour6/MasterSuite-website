@@ -26,7 +26,7 @@ export function ReleaseLine({ className, tone = 'light' }: ReleaseLineProps) {
       <span aria-hidden="true">•</span>
       <span>Build {MASTER_SUITE_BUILD}</span>
       <span aria-hidden="true">•</span>
-      <span>{MASTER_SUITE_CHANNEL}</span>
+      <a href="#whats-new" className="font-bold underline underline-offset-2">{MASTER_SUITE_CHANNEL} · What&apos;s new</a>
     </p>
   );
 }
@@ -35,7 +35,7 @@ export function CurrentReleaseCard() {
   return (
     <div className="mx-auto mt-6 w-full max-w-sm rounded-[8px] border border-white/18 bg-white/8 px-4 py-3 text-center shadow-[0_14px_30px_rgb(0_0_0/10%)]">
       <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#8FCBFF]">
-        Latest {MASTER_SUITE_CHANNEL} Release
+        Latest Desktop Release
       </p>
       <p className="mt-1 text-xl font-black text-white">
         MasterSuite Desktop {MASTER_SUITE_VERSION}
@@ -60,8 +60,7 @@ export function UpgradeNotice() {
         Already using MasterSuite?
       </p>
       <p className="mt-1 text-sm leading-6 text-[#DCEFFF]">
-        Back up your school data before upgrading to Build {MASTER_SUITE_BUILD}.
-        Keep your existing school records and follow the normal upgrade process.
+        Create and verify a school-data backup before upgrading to Build {MASTER_SUITE_BUILD}. Follow the normal in-place upgrade process; do not delete existing school records.
       </p>
       <p className="mt-2 text-sm leading-6 text-[#DCEFFF]">
         This Windows installer is not digitally signed. Download it only from
@@ -74,7 +73,7 @@ export function UpgradeNotice() {
             Verify the Windows installer
           </summary>
           <p className="mt-2 break-all">{MASTER_SUITE_INSTALLER_FILENAME}</p>
-          <p className="mt-2">SHA-256:</p>
+          <p className="mt-2">Expected SHA-256:</p>
           <code className="mt-1 block break-all text-xs leading-6">
             {MASTER_SUITE_INSTALLER_SHA256}
           </code>

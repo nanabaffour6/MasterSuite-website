@@ -20,19 +20,19 @@ const features = [
   },
   {
     title: 'Fees & Finance',
-    body: 'Manage school fees, payments, balances, receipts and financial records.',
+    body: 'Manage fees, payments, balances and receipts. Print individual or class bills in A4 and A5.',
     icon: CreditCard,
     tone: 'text-[#089B72] bg-[#E6FAF2]',
   },
   {
     title: 'Attendance',
-    body: 'Manage student and staff attendance.',
+    body: 'Record daily attendance, mark eligible unrecorded dates in bulk or enter term attendance for reports. Manage staff attendance separately.',
     icon: CalendarCheck2,
     tone: 'text-[#087DE2] bg-[#EDF7FF]',
   },
   {
     title: 'Assessment & Reports',
-    body: 'Record scores, generate results, report cards and academic reports.',
+    body: 'Configure assessment components, enter raw marks with automatic weighting, and generate Preschool, Primary and JHS terminal reports.',
     icon: FileText,
     tone: 'text-[#087DE2] bg-[#EDF7FF]',
   },

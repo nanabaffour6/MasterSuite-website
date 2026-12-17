@@ -4,12 +4,12 @@ const steps = [
   {
     title: 'Install the Desktop Host',
     icon: Monitor,
-    body: 'Install the approved MasterSuite Desktop release on the school’s authorised Windows computer. Back up existing school data before upgrading.',
+    body: 'Install MasterSuite Desktop 1.1.0 on the school’s authorised Windows computer. Create and verify a backup of existing school data before upgrading.',
   },
   {
     title: 'Install the Android APK',
     icon: Smartphone,
-    body: 'Download MasterSuite Companion using the official Android link and open the APK on your phone. A compatible MasterSuite Desktop Host is required.',
+    body: 'Download Companion 1.1.0 using the Android link. Existing users should update in place without uninstalling or clearing app data. If the update is rejected, stop and contact support.',
   },
   {
     title: 'Pair with your school',
@@ -69,10 +69,7 @@ export function CompanionSetup() {
             Installing an APK safely
           </h3>
           <p className="mt-2 text-sm leading-7 text-[#526B85]">
-            If Android asks, allow APK installation only for the browser or
-            Files app you used for this download, then turn that permission off
-            afterward. Keep Play Protect and other security protections enabled.
-            If Android reports a security concern, stop and contact support.
+            This build uses a testing certificate, not production signing. Keep Play Protect and other security protections enabled. If Android reports a security concern or incompatible update, stop and contact support. Do not uninstall the previous app or clear its data to bypass an update failure.
           </p>
         </div>
       </div>

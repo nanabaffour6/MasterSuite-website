@@ -16,7 +16,7 @@ export function FinalCTA() {
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-[#DCEFFF] sm:text-lg">
           Run your school on Windows and connect authorised Android users with
-          MasterSuite Companion. Choose your download below.
+          MasterSuite Companion. No subscription fees, monthly charges or hidden software costs. Choose your download below.
         </p>
         <CurrentReleaseCard />
         <ActionButtons

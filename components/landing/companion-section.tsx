@@ -17,6 +17,8 @@ import {
   MASTER_SUITE_COMPANION_CHANNEL,
   MASTER_SUITE_COMPANION_DOWNLOAD_URL,
   MASTER_SUITE_COMPANION_VERSION,
+  MASTER_SUITE_COMPANION_VERSION_CODE,
+  MASTER_SUITE_COMPANION_SHA256,
 } from '@/lib/site-config';
 import { cn } from '@/lib/utils';
 
@@ -31,7 +33,7 @@ const capabilities = [
     title: 'Assessments',
     access: 'Supported workflows',
     icon: ClipboardCheck,
-    body: 'Work with supported scores and assessment tasks for your assigned classes and subjects, as permitted by the school.',
+    body: 'Enter permitted assessment marks for assigned classes and subjects using the Host’s configuration, with separate raw and weighted examination scores where supported.',
   },
   {
     title: 'School Notices',
@@ -114,8 +116,12 @@ export function CompanionSection() {
               Download for Android
             </a>
             <p className="mt-2 text-sm text-[#526B85]">
-              APK · Version {MASTER_SUITE_COMPANION_VERSION}
+              APK · Version {MASTER_SUITE_COMPANION_VERSION} · Code {MASTER_SUITE_COMPANION_VERSION_CODE}
             </p>
+            <details className="mt-2 max-w-xs text-sm text-[#526B85]">
+              <summary className="cursor-pointer font-bold">Expected APK SHA-256</summary>
+              <code className="mt-2 block break-all text-xs leading-6">{MASTER_SUITE_COMPANION_SHA256}</code>
+            </details>
           </div>
         </div>
 
@@ -168,7 +174,7 @@ export function CompanionSection() {
               the Host. Supported attendance and assessment changes can be
               queued while your local session remains valid. Reconnect, use Sync
               Now and resolve any conflicts; offline work does not bypass Host
-              permissions.
+              permissions. Offline session availability on individual devices is not guaranteed; contact support if the app signs out unexpectedly.
             </p>
           </div>
           <a

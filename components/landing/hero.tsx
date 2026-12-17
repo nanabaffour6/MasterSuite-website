@@ -46,9 +46,9 @@ export function Hero() {
               MasterSuite Companion for Android.
             </p>
             <p className="mt-3 text-sm font-semibold leading-6 text-[#526B85]">
-              100% free offline school management software for Windows.
-              Companion is a preview/testing release for authorised users of a
-              compatible school Host.
+              Completely FREE. No subscription fees, monthly charges or hidden costs.
+              Desktop works offline; Companion is a preview/testing release
+              for authorised users of a compatible school Host.
             </p>
             <div className="hidden lg:block">
               <ActionButtons className="mt-7" />

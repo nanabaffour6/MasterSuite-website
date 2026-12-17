@@ -5,7 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 const benefits = [
   {
     title: 'Free to Use',
-    body: 'Full features at no cost. No hidden software fees.',
+    body: 'No subscription fees, monthly charges or hidden software costs.',
     icon: Gift,
     tone: 'text-[#073762] bg-[#DCEFFF]',
   },

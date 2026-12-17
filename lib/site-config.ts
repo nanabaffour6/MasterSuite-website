@@ -4,6 +4,9 @@ export const MASTER_SUITE_DOWNLOAD_URL =
 export const MASTER_SUITE_COMPANION_DOWNLOAD_URL =
   'https://drive.google.com/file/d/16W4SNM7ue70gvFbH_ToNkCuTqpBGFGcv/view?usp=drive_link';
 export const MASTER_SUITE_COMPANION_VERSION = '1.1.0';
+export const MASTER_SUITE_COMPANION_VERSION_CODE = 11;
+export const MASTER_SUITE_COMPANION_SHA256 =
+  '1e4f4d9893fceed13a1c8e7f236b32bbded07ea3208961bf415ee4f005e0d0f0';
 export const MASTER_SUITE_COMPANION_CHANNEL = 'Preview / testing release';
 export const MASTER_SUITE_INSTALLER_FILENAME =
   'MasterSuite-Setup-1.1.0-Build-2026.12.17.01.exe';

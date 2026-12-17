@@ -14,7 +14,7 @@ export const SITE_TITLE =
   'MasterSuite | Free School Management Software for Schools';
 
 export const SITE_DESCRIPTION =
-  'Manage school operations with free MasterSuite Desktop for Windows and supported mobile tasks with MasterSuite Companion for Android. An authorised school Host is required.';
+  'Free school management software for Windows, including assessment, terminal reports, daily and term attendance, A4/A5 billing and supported Android Companion tasks with an authorised school Host.';
 
 export const siteStructuredData = {
   '@context': 'https://schema.org',
@@ -76,8 +76,9 @@ export const siteStructuredData = {
       featureList: [
         'Student records',
         'School fees and finance',
-        'Student and staff attendance',
-        'Assessment and reports',
+        'Daily and bulk student attendance, term attendance entry and staff attendance',
+        'Assessment components, raw and weighted marks, and terminal reports',
+        'A4 and A5 billing',
         'School timetables',
         'SMS and communication',
         'Staff and school payroll with Ghana PAYE support',
