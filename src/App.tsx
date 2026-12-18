@@ -5,6 +5,7 @@ import { BuiltByBAFCreative } from '@/components/landing/built-by-baf-creative';
 import { FeaturesGrid } from '@/components/landing/features-grid';
 import { FinalCTA } from '@/components/landing/final-cta';
 import { Footer } from '@/components/landing/footer';
+import { LicenseRequest } from '@/components/landing/license-request';
 import { Hero } from '@/components/landing/hero';
 import { Navbar } from '@/components/landing/navbar';
 import { ScreenshotGallery } from '@/components/landing/screenshot-gallery';
@@ -35,6 +36,7 @@ export default function App() {
         <WhyMasterSuite />
         <BuiltByBAFCreative />
         <FinalCTA />
+        <LicenseRequest />
       </main>
       <Footer />
       <Analytics
