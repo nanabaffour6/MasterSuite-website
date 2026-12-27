@@ -13,7 +13,7 @@ export const MASTER_SUITE_INSTALLER_FILENAME =
 export const MASTER_SUITE_INSTALLER_SHA256 =
   '1f03cfdd907f10c15513ec801020ba2568db0f2118fa1fab3b3c830888d6f685';
 
-export const MASTER_SUITE_DEMO_URL = 'https://youtu.be/O2poPsuxCUA';
+export const MASTER_SUITE_DEMO_URL = 'https://youtu.be/wJDEpz_lTFQ';
 
 export const MASTER_SUITE_VERSION = '1.1.0';
 export const MASTER_SUITE_BUILD = '2026.12.27.02';
