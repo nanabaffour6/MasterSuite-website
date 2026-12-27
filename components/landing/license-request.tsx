@@ -5,10 +5,13 @@ import {
   ArrowRightLeft,
   Check,
   CheckCircle2,
+  ClipboardPaste,
   Copy,
   FilePlus2,
   KeyRound,
   LoaderCircle,
+  Mail,
+  MessageCircle,
   RefreshCw,
   X,
 } from 'lucide-react';
@@ -17,6 +20,7 @@ import {
   MASTER_SUITE_SUPPORT_MAILTO,
   MASTER_SUITE_SUPPORT_EMAIL,
   MASTER_SUITE_SUPPORT_TEL,
+  MASTER_SUITE_WHATSAPP_NUMBER,
 } from '@/lib/site-config';
 import {
   EMPTY_DETAILS,
@@ -25,6 +29,8 @@ import {
   POSITIONS,
   REQUEST_TYPES,
   normalizeField,
+  readActivationDetails,
+  requestLines,
   validateLicenseDetails,
 } from '@/lib/license-request-validation';
 
@@ -35,7 +41,7 @@ type Receipt = {
   recorded: true;
   reference: string;
   duplicate: boolean;
-  summary: { schoolName: string; requestType: string; email: string };
+  supportNotified: boolean;
   confirmationEmail: 'accepted' | 'pending' | 'needs_review';
   canRetryNotifications: boolean;
   retryAfterSeconds: number;
@@ -54,6 +60,35 @@ const placeholders: Partial<Record<Field, string>> = {
   phone: 'e.g. 020 949 2966 or +44 20 7946 0958',
   location: 'Town / city, region and country',
 };
+
+// Shown whenever we were not emailed, with everything already written out.
+function OtherWays({ details, title }: { details: Details; title: string }) {
+  const text = [title, '', ...requestLines(details)].join('\n');
+  const style = cn(
+    'inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#A9BED4] bg-white px-4 text-sm font-bold text-[#062B55] hover:bg-[#EFF8FF]',
+    focusStyle,
+  );
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      <a
+        className={style}
+        target="_blank"
+        rel="noopener noreferrer"
+        href={`https://wa.me/${MASTER_SUITE_WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`}
+      >
+        <MessageCircle aria-hidden="true" className="size-4" />
+        Send on WhatsApp
+      </a>
+      <a
+        className={style}
+        href={`${MASTER_SUITE_SUPPORT_MAILTO}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}`}
+      >
+        <Mail aria-hidden="true" className="size-4" />
+        Send by email
+      </a>
+    </div>
+  );
+}
 
 export function LicenseButton({
   className,
@@ -80,7 +115,7 @@ export function LicenseButton({
       )}
     >
       <KeyRound aria-hidden="true" className="size-4 shrink-0" />
-      Request License
+      Request Licence
     </button>
   );
 }
@@ -97,6 +132,9 @@ export function LicenseRequest() {
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState('');
+  const [notSent, setNotSent] = useState(false);
+  const [pasted, setPasted] = useState('');
+  const [pasteNote, setPasteNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [copyStatus, setCopyStatus] = useState('');
@@ -113,12 +151,15 @@ export function LicenseRequest() {
       if (completed.current) {
         setDetails({ ...EMPTY_DETAILS });
         submitted.current = null;
+        setPasted('');
+        setPasteNote('');
       }
       completed.current = false;
       setReceipt(null);
       setCopyStatus('');
       setErrors({});
       setMessage('');
+      setNotSent(false);
       setStep(1);
       dialog.current.showModal();
       requestAnimationFrame(() => stageHeading.current?.focus());
@@ -148,6 +189,30 @@ export function LicenseRequest() {
     setErrors((previous) => ({ ...previous, [field]: undefined }));
   }
 
+  function paste(text: string) {
+    setPasted(text);
+    if (!text.trim()) return setPasteNote('');
+    const found = readActivationDetails(text);
+    if (!found.machineId)
+      return setPasteNote(
+        'No Machine ID was found in this text. Copy it again from MasterSuite, or type the details below.',
+      );
+    const filled = Object.fromEntries(
+      Object.entries(found).filter(([, value]) => value),
+    );
+    setDetails((previous) => ({ ...previous, ...filled }));
+    setErrors((previous) => {
+      const next = { ...previous };
+      for (const name of Object.keys(filled) as Field[]) delete next[name];
+      return next;
+    });
+    setPasteNote(
+      found.schoolId
+        ? 'Your details are filled in below. Please check them.'
+        : 'The School ID is missing. In MasterSuite click Set Missing School ID, then copy again.',
+    );
+  }
+
   function validateOnBlur(field: Field) {
     const value = normalizeField(field, details[field]);
     const next = { ...details, [field]: value };
@@ -165,6 +230,7 @@ export function LicenseRequest() {
     busyRef.current = true;
     setBusy(true);
     setMessage('');
+    setNotSent(false);
     try {
       const response = await fetch('/api/license-request', {
         method: 'POST',
@@ -184,7 +250,7 @@ export function LicenseRequest() {
             if (typeof result.errors[field] === 'string')
               safeErrors[field] = result.errors[field].slice(0, 300);
           setErrors(safeErrors);
-        }
+        } else setNotSent(true);
         throw new Error(
           typeof result.message === 'string'
             ? result.message
@@ -194,14 +260,11 @@ export function LicenseRequest() {
       if (
         result.recorded !== true ||
         !/^MS-[A-F0-9]{20}$/.test(result.reference ?? '') ||
-        !result.summary ||
-        typeof result.summary.schoolName !== 'string' ||
-        typeof result.summary.email !== 'string' ||
-        !REQUEST_TYPES.some((type) => type.value === result.summary.requestType)
-      )
-        throw new Error(
-          'We could not confirm that your request was saved. Please retry safely.',
-        );
+        typeof result.supportNotified !== 'boolean'
+      ) {
+        setNotSent(true);
+        throw new Error('We could not confirm that your request was saved.');
+      }
       setReceipt(result as Receipt);
       completed.current = true;
       const retryDelay =
@@ -211,14 +274,18 @@ export function LicenseRequest() {
       setStep(3);
       requestAnimationFrame(() => stageHeading.current?.focus());
     } catch (error) {
+      if (
+        !retryNotifications &&
+        !(error instanceof Error && error.constructor === Error)
+      )
+        setNotSent(true);
       setMessage(
         retryNotifications
           ? 'Your request remains saved. We could not confirm the email retry. Please try later or contact support with your reference.'
           : error instanceof Error &&
-              error.name !== 'TimeoutError' &&
-              error.name !== 'AbortError'
+              error.constructor === Error
             ? error.message
-            : 'The connection was interrupted. Your entries are preserved. Retry safely or contact support.',
+            : 'The connection was interrupted.',
       );
       showFeedback();
     } finally {
@@ -233,6 +300,7 @@ export function LicenseRequest() {
     const result = validateLicenseDetails(details);
     setDetails(result.details);
     setErrors(result.errors);
+    setNotSent(false);
     if (!result.valid) {
       setMessage('Please check the highlighted fields before submitting.');
       showFeedback();
@@ -386,7 +454,7 @@ export function LicenseRequest() {
       <div className="sticky top-0 z-10 border-b border-[#DCE8F3] bg-white px-5 pb-4 pt-5 sm:px-7">
         <div className="flex items-center justify-between gap-3">
           <h2 id="license-title" className="text-xl font-extrabold sm:text-2xl">
-            Request License
+            Request Licence
           </h2>
           <button
             type="button"
@@ -514,8 +582,8 @@ export function LicenseRequest() {
               </button>
             </div>
             <p className="mb-5 text-sm text-[#526B85]">
-              All fields marked * are required. Your entries stay here when you
-              change request type.
+              Paste your details from MasterSuite, or type them yourself. Boxes
+              marked * are required.
             </p>
             <input
               type="hidden"
@@ -533,6 +601,18 @@ export function LicenseRequest() {
               )}
             >
               {message && <p className="font-semibold">{message}</p>}
+              {notSent && (
+                <>
+                  <p className="mt-1">
+                    Your request was not sent. What you typed is still here. Try
+                    again, or send it to us in one of these ways:
+                  </p>
+                  <OtherWays
+                    details={details}
+                    title="MasterSuite licence request"
+                  />
+                </>
+              )}
               {!!Object.values(errors).filter(Boolean).length && (
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   {(Object.entries(errors) as [Field, string | undefined][])
@@ -557,6 +637,44 @@ export function LicenseRequest() {
               disabled={busy}
               className="min-w-0 space-y-6 disabled:opacity-70"
             >
+              <div className="rounded-xl bg-[#EFF8FF] p-4">
+                <label
+                  htmlFor="licence-paste"
+                  className="flex items-center gap-2 text-sm font-bold text-[#062B55]"
+                >
+                  <ClipboardPaste
+                    aria-hidden="true"
+                    className="size-5 shrink-0 text-[#087DE2]"
+                  />
+                  Paste your activation details here (optional)
+                </label>
+                <p
+                  id="licence-paste-help"
+                  className="mt-1 text-sm leading-6 text-[#526B85]"
+                >
+                  {details.requestType === 'Transfer'
+                    ? 'On the new computer, click Copy Activation Details in MasterSuite, then paste.'
+                    : 'In MasterSuite click Copy Activation Details, then paste.'}
+                </p>
+                <textarea
+                  id="licence-paste"
+                  rows={3}
+                  maxLength={3000}
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={pasted}
+                  onChange={(event) => paste(event.target.value)}
+                  aria-describedby="licence-paste-help licence-paste-note"
+                  className={cn(inputStyle, 'mt-2')}
+                />
+                <output
+                  id="licence-paste-note"
+                  aria-live="polite"
+                  className="mt-1 block text-sm font-semibold text-[#35516F]"
+                >
+                  {pasteNote}
+                </output>
+              </div>
               <fieldset className="min-w-0">
                 <legend className="mb-3 text-base font-extrabold">
                   Your school
@@ -566,11 +684,13 @@ export function LicenseRequest() {
                   {field('location')}
                   {field(
                     'schoolId',
-                    'Find School ID in Administration → Licensing, or on the activation screen. Copy the existing value; contact support if it is missing.',
+                    'Shown on the activation screen. If it is missing, click Set Missing School ID there.',
                   )}
                   {field(
                     'machineId',
-                    'On the computer being licensed, open Administration → Licensing or the activation screen. “Copy Activation Details” includes both IDs.',
+                    details.requestType === 'Transfer'
+                      ? 'Shown on the activation screen of the new computer.'
+                      : 'Shown on the activation screen of the computer you want to license.',
                   )}
                 </div>
                 <p className="mt-3 text-xs leading-5 text-[#526B85]">
@@ -635,26 +755,17 @@ export function LicenseRequest() {
                   htmlFor="licence-additional"
                   className="mb-1.5 block text-sm font-semibold"
                 >
-                  Additional Information <span aria-hidden="true">*</span>
-                  <span className="sr-only"> (required)</span>
+                  Additional Information (optional)
                 </label>
                 <textarea
                   id="licence-additional"
                   name="additional"
-                  required
-                  minLength={10}
                   maxLength={1000}
                   rows={3}
                   value={details.additional}
                   onChange={(event) => update('additional', event.target.value)}
                   onBlur={() => validateOnBlur('additional')}
-                  placeholder={
-                    details.requestType === 'Transfer'
-                      ? 'Explain why you are moving to another computer. Do not include passwords or licence files.'
-                      : details.requestType === 'Renewal'
-                        ? 'Explain your renewal request and any relevant expiry details. Do not include passwords.'
-                        : 'Tell us about your school and the computer you want to activate. Do not include passwords.'
-                  }
+                  placeholder="Anything else we should know. Do not include passwords or student records."
                   aria-invalid={!!errors.additional}
                   aria-describedby={
                     errors.additional ? 'licence-additional-error' : undefined
@@ -732,7 +843,7 @@ export function LicenseRequest() {
               ) : (
                 <KeyRound aria-hidden="true" className="size-4" />
               )}
-              {busy ? 'Saving your request…' : 'Submit License Request'}
+              {busy ? 'Saving your request…' : 'Send Licence Request'}
             </button>
             <output
               aria-live="polite"
@@ -765,10 +876,23 @@ export function LicenseRequest() {
             {receipt.duplicate && (
               <p className="mt-3 text-sm leading-6 text-[#526B85]">
                 This request was already recorded. The same reference is shown
-                below; no second request was created. Contact support if you
-                need to amend its details.
+                below; no second request was created. If you need to change it,
+                send us a message:
               </p>
             )}
+            {!receipt.supportNotified && (
+              <p className="mt-3 rounded-lg border border-[#F0C36B] bg-[#FFF8E6] p-3 text-sm leading-6 text-[#5C4300]">
+                Your request is saved, but the email to MasterSuite Support did
+                not go through. Please also send it in one of these ways:
+              </p>
+            )}
+            {(receipt.duplicate || !receipt.supportNotified) &&
+              submitted.current && (
+                <OtherWays
+                  details={submitted.current}
+                  title={`MasterSuite licence request ${receipt.reference}`}
+                />
+              )}
             <dl className="mt-5 grid gap-4 rounded-xl border border-[#DCE8F3] bg-[#F5FAFF] p-4 text-sm sm:grid-cols-2 sm:p-5">
               <div className="min-w-0 sm:col-span-2">
                 <dt className="text-[#526B85]">Request Reference</dt>
@@ -796,7 +920,7 @@ export function LicenseRequest() {
               <div className="min-w-0">
                 <dt className="text-[#526B85]">School Name</dt>
                 <dd className="mt-1 break-words font-semibold">
-                  {receipt.summary.schoolName}
+                  {submitted.current?.schoolName}
                 </dd>
               </div>
               <div>
@@ -804,7 +928,7 @@ export function LicenseRequest() {
                 <dd className="mt-1 font-semibold">
                   {
                     REQUEST_TYPES.find(
-                      (type) => type.value === receipt.summary.requestType,
+                      (type) => type.value === submitted.current?.requestType,
                     )?.title
                   }
                 </dd>
@@ -812,7 +936,7 @@ export function LicenseRequest() {
               <div className="min-w-0 sm:col-span-2">
                 <dt className="text-[#526B85]">Registered Email Address</dt>
                 <dd className="mt-1 break-all font-semibold">
-                  {receipt.summary.email}
+                  {submitted.current?.email}
                 </dd>
               </div>
               <div className="sm:col-span-2">
@@ -839,8 +963,8 @@ export function LicenseRequest() {
             </p>
             <p className="mt-2 text-sm leading-6 text-[#526B85]">
               {receipt.confirmationEmail === 'accepted'
-                ? 'Your request confirmation email has been accepted for delivery.'
-                : 'Your request is saved. Email confirmation is not yet confirmed; this does not undo your request.'}
+                ? 'We have sent you an email now. If you do not see it, check your spam folder.'
+                : 'Your request is saved, but your confirmation email has not been sent yet. Please write down the reference.'}
             </p>
             {receipt.canRetryNotifications && (
               <div className="mt-3">

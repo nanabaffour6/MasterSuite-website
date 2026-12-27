@@ -7,12 +7,14 @@ import { createClient } from 'redis';
 import {
   createLicenseRequestHandler,
   deliverNotifications,
+  readSavedDetails,
   redisCommands,
   FINISH_SCRIPT,
   RECORD_SCRIPT,
 } from '../lib/server/license-request.js';
 import {
   validateLicenseDetails,
+  readActivationDetails,
   FIELD_LABELS,
 } from '../lib/license-request-validation.js';
 
@@ -166,7 +168,10 @@ after(async () => {
 });
 
 void test('all required fields and accuracy confirmation are enforced server-side', async () => {
-  for (const field of [...Object.keys(FIELD_LABELS), 'confirmed']) {
+  for (const field of [
+    ...Object.keys(FIELD_LABELS).filter((key) => key !== 'additional'),
+    'confirmed',
+  ]) {
     const response = await invoke(
       { ...valid, [field]: '' },
       {
@@ -235,11 +240,14 @@ void test('records before emails, keeps manual processing, returns a genuine rec
   assert.match(res.body.reference, /^MS-[A-F0-9]{20}$/);
   const stored = await record(res.body.reference);
   assert.equal(stored.status, 'Awaiting processing');
-  assert.equal(stored.details.phone, '+233209492966');
+  assert.equal(readSavedDetails(stored, env).phone, '+233209492966');
   assert.equal(stored.adminNotified, true);
   assert.equal(stored.applicantNotified, true);
   assert.equal(calls.length, 2);
-  assert.equal(calls[0].payload.to[0], 'bafcreativegh@gmail.com');
+  assert.equal(calls[0].payload.to[0], 'support@mastersuiteapp.net');
+  assert.equal(calls[0].payload.reply_to, valid.email);
+  assert(calls[0].payload.text.includes('Machine ID: ' + valid.machineId));
+  assert.equal(res.body.supportNotified, true);
   assert.equal(calls[1].payload.to[0], valid.email);
   assert.equal(res.body.confirmationEmail, 'accepted');
   assert(!JSON.stringify(res.body).includes(env.RESEND_API_KEY));
@@ -363,6 +371,8 @@ void test('administrator failure does not suppress applicant confirmation; owner
   mode = 'admin-fail';
   const res = await invoke();
   assert.equal(res.body.confirmationEmail, 'accepted');
+  assert.equal(res.body.supportNotified, false);
+  assert.equal(res.body.canRetryNotifications, true);
   assert.equal(accepted.size, 1);
   clock += 61000;
   mode = 'success';
@@ -518,4 +528,55 @@ void test('legacy School IDs may contain only letters; formatting is not identit
       validateLicenseDetails({ ...valid, schoolId }).errors.schoolId,
       schoolId,
     );
+});
+
+void test('storage never holds readable details, and the confirmation repeats nothing typed', async () => {
+  const res = await invoke({ ...valid, additional: '' });
+  assert.equal(res.statusCode, 200);
+  let everything = '';
+  for (const key of await control.keys('*'))
+    everything += key + (await control.get(key));
+  const typed = [
+    valid.schoolName,
+    valid.fullName,
+    valid.email,
+    valid.machineId,
+    valid.schoolId,
+    '209492966',
+  ];
+  for (const value of typed) assert(!everything.includes(value), value);
+  for (const value of typed.slice(0, 5))
+    assert(!calls[1].payload.text.includes(value), value);
+  assert.throws(() =>
+    readSavedDetails(
+      { details: JSON.parse(everything.match(/"v1\.[^"]+"/)[0]) },
+      { RESEND_API_KEY: 'another-secret' },
+    ),
+  );
+});
+void test('a request without a sending page is refused', async () => {
+  const res = await invoke(valid, { headers: { origin: undefined } });
+  assert.equal(res.statusCode, 403);
+  assert.equal(calls.length, 0);
+});
+void test('the whole site takes at most 40 new requests a day', async () => {
+  await control.set('license:rate:day:2026-12-05', '40');
+  const res = await invoke();
+  assert.equal(res.statusCode, 429);
+  assert.equal(calls.length, 0);
+  assert.equal((await control.keys('license:MS-*')).length, 0);
+});
+void test('reads pasted activation details and ignores missing values', () => {
+  assert.deepEqual(
+    readActivationDetails(
+      'MasterSuite Activation\r\nSchool Name: Adom Academy\r\nSchool ID: ms-aa-a7b2c\r\nMachine ID: MS-AB12-CD34-EF56-7890\r\nPhone Number: Not provided',
+    ),
+    {
+      schoolName: 'Adom Academy',
+      schoolId: 'MS-AA-A7B2C',
+      machineId: 'MS-AB12-CD34-EF56-7890',
+      phone: '',
+    },
+  );
+  assert.equal(readActivationDetails('hello').machineId, '');
 });

@@ -22,7 +22,7 @@ export const MASTER_SUITE_RELEASE_DATE = '17 December 2026';
 export const MASTER_SUITE_RELEASE_DATE_ISO = '2026-12-17';
 export const MASTER_SUITE_SITE_URL = 'https://www.mastersuiteapp.net/';
 
-export const MASTER_SUITE_SUPPORT_EMAIL = 'bafcreativegh@gmail.com';
+export const MASTER_SUITE_SUPPORT_EMAIL = 'support@mastersuiteapp.net';
 export const MASTER_SUITE_SUPPORT_PHONE = '0209492966';
 export const MASTER_SUITE_WHATSAPP_NUMBER = '+233209492966';
 export const MASTER_SUITE_WHATSAPP_URL =

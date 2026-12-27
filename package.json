@@ -6,6 +6,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "test": "node --test scripts/test-license-request.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

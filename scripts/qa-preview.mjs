@@ -286,7 +286,7 @@ for (const width of viewports) {
           link.rel?.includes('noreferrer'),
       ),
     supportValid:
-      metrics.support.mailto === 'mailto:bafcreativegh@gmail.com' &&
+      metrics.support.mailto === 'mailto:support@mastersuiteapp.net' &&
       metrics.support.tel === 'tel:+233209492966' &&
       metrics.support.whatsapp === expectedWhatsAppUrl,
     releaseValid:

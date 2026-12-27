@@ -34,13 +34,13 @@ const browser = await chromium.launch({
     : {}),
 });
 const results = [];
-async function choose(page, title = 'New License') {
+async function choose(page, title = 'New Licence') {
   await page
-    .getByRole('button', { name: 'Request License', exact: true })
+    .getByRole('button', { name: 'Request Licence', exact: true })
     .first()
     .click();
   await page
-    .getByRole('dialog', { name: 'Request License', exact: true })
+    .getByRole('dialog', { name: 'Request Licence', exact: true })
     .getByRole('button', { name: new RegExp('^' + title) })
     .click();
 }
@@ -164,19 +164,19 @@ try {
         });
       assert(
         await sheet
-          .getByRole('button', { name: 'Request License', exact: true })
+          .getByRole('button', { name: 'Request Licence', exact: true })
           .isVisible(),
       );
       await sheet
-        .getByRole('button', { name: 'Request License', exact: true })
+        .getByRole('button', { name: 'Request Licence', exact: true })
         .click();
     } else
       await page
-        .getByRole('button', { name: 'Request License', exact: true })
+        .getByRole('button', { name: 'Request Licence', exact: true })
         .first()
         .click();
     const dialog = page.getByRole('dialog', {
-      name: 'Request License',
+      name: 'Request Licence',
       exact: true,
     });
     await dialog.waitFor({ state: 'visible' });
@@ -188,7 +188,7 @@ try {
     assert.equal(
       await dialog
         .getByRole('button')
-        .filter({ hasText: /^(New License|License Renewal|License Transfer)/ })
+        .filter({ hasText: /^(New License|Licence Renewal|Licence Transfer)/ })
         .count(),
       3,
     );
@@ -203,7 +203,7 @@ try {
       });
     await dialog.getByRole('button', { name: /^New License/ }).click();
     await dialog
-      .getByRole('button', { name: 'Submit License Request', exact: true })
+      .getByRole('button', { name: 'Send Licence Request', exact: true })
       .click();
     assert.equal(requests, 0);
     assert(await dialog.getByRole('alert').isVisible());
@@ -220,9 +220,9 @@ try {
       values.schoolName,
     );
     for (const title of [
-      'License Renewal',
-      'License Transfer',
-      'New License',
+      'Licence Renewal',
+      'Licence Transfer',
+      'New Licence',
     ]) {
       await dialog
         .getByRole('button', { name: 'Change type', exact: true })
@@ -249,7 +249,7 @@ try {
     }
     scenario = 'wait';
     await dialog
-      .getByRole('button', { name: 'Submit License Request', exact: true })
+      .getByRole('button', { name: 'Send Licence Request', exact: true })
       .click();
     await page.waitForFunction(
       () => document.querySelector('button[type="submit"]').disabled,
@@ -303,11 +303,11 @@ try {
     await dialog.waitFor({ state: 'hidden' });
     // Recoverable API errors keep every field and never show premature success.
     if (width === 390 || width === 1440) {
-      await choose(page, 'License Transfer');
+      await choose(page, 'Licence Transfer');
       await fill(page);
       scenario = 'unavailable';
       await dialog
-        .getByRole('button', { name: 'Submit License Request', exact: true })
+        .getByRole('button', { name: 'Send Licence Request', exact: true })
         .click();
       await dialog.getByRole('alert').waitFor();
       for (const [field, value] of Object.entries(values))
@@ -317,7 +317,7 @@ try {
         );
       scenario = 'invalid';
       await dialog
-        .getByRole('button', { name: 'Submit License Request', exact: true })
+        .getByRole('button', { name: 'Send Licence Request', exact: true })
         .click();
       await page.waitForFunction(
         () =>
@@ -330,7 +330,7 @@ try {
       );
       scenario = 'not-recorded';
       await dialog
-        .getByRole('button', { name: 'Submit License Request', exact: true })
+        .getByRole('button', { name: 'Send Licence Request', exact: true })
         .click();
       await page.waitForFunction(() =>
         document
@@ -348,7 +348,7 @@ try {
       );
       scenario = 'email-failed';
       await dialog
-        .getByRole('button', { name: 'Submit License Request', exact: true })
+        .getByRole('button', { name: 'Send Licence Request', exact: true })
         .click();
       await dialog
         .getByRole('heading', { name: 'Licence Request Received', exact: true })
