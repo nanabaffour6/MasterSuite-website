@@ -1,10 +1,10 @@
 import {
   CalendarCheck,
-  CalendarClock,
   FileSpreadsheet,
   GraduationCap,
   ReceiptText,
   ShieldCheck,
+  WalletCards,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { MASTER_SUITE_BUILD, MASTER_SUITE_VERSION } from '@/lib/site-config';
@@ -16,9 +16,9 @@ const releaseHighlights = [
     icon: CalendarCheck,
   },
   {
-    title: 'Terms That Change by Themselves',
-    body: 'Administrators are reminded a week before a term ends, and the next term starts on its start date. A new academic year waits until students are promoted.',
-    icon: CalendarClock,
+    title: 'Reliable Staff Payroll',
+    body: 'Approved payslips and the Bank Advice keep the bank details used that month, even when a staff member changes bank later.',
+    icon: WalletCards,
   },
   {
     title: 'Student Bills and Fees',
