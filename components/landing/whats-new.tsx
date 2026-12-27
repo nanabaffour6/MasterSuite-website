@@ -1,13 +1,10 @@
 import {
   CalendarCheck,
   CalendarClock,
-  ClipboardCheck,
   FileSpreadsheet,
   GraduationCap,
-  ListFilter,
   ReceiptText,
   ShieldCheck,
-  WalletCards,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { MASTER_SUITE_BUILD, MASTER_SUITE_VERSION } from '@/lib/site-config';
@@ -15,13 +12,8 @@ import { MASTER_SUITE_BUILD, MASTER_SUITE_VERSION } from '@/lib/site-config';
 const releaseHighlights = [
   {
     title: 'Simpler Attendance',
-    body: 'Tick who is present, then save. Mark many days at once from a calendar, and set holidays and mid-term breaks once for the whole school.',
+    body: 'Tick who is present, then save. Mark many days at once from a calendar. Report cards show days present out of the term’s school days, such as 60 / 69.',
     icon: CalendarCheck,
-  },
-  {
-    title: 'Attendance on Report Cards',
-    body: 'Report cards show days present out of the term’s school days, such as 60 / 69. Students added late can be corrected so the whole term can be entered.',
-    icon: ClipboardCheck,
   },
   {
     title: 'Terms That Change by Themselves',
@@ -29,29 +21,19 @@ const releaseHighlights = [
     icon: CalendarClock,
   },
   {
-    title: 'Student Bills for Next Term',
-    body: 'Make bills for one student, a class or the whole school in A4 or A5. Choose what each student pays for. Money still owed is added to the bill.',
+    title: 'Student Bills and Fees',
+    body: 'Make next term’s bills for one student, a class or the whole school in A4 or A5. Choose what each student pays for. Old debts and credits are carried forward.',
     icon: ReceiptText,
   },
   {
-    title: 'Your Own Grading Scale',
-    body: 'Use the scale your school wants, including 1 to 9 and competency bands. Only Administrators can change it.',
-    icon: ListFilter,
-  },
-  {
     title: 'Clearer Marks and Report Cards',
-    body: 'Marks not entered show a dash, not zero. Promotion shows only on third term reports, and teachers can correct saved marks using the Excel sheet.',
+    body: 'Use your own grading scale, including 1 to 9. Marks not entered show a dash, not zero. Promotion shows only on third term reports.',
     icon: FileSpreadsheet,
   },
   {
     title: 'Better Mock and BECE Results',
     body: 'New mocks use four core subjects plus the best two others. Predictions and SHS Placement wait until there are enough results.',
     icon: GraduationCap,
-  },
-  {
-    title: 'Correct Fees and Payroll',
-    body: 'Old debts and credits follow each student into the next term. Approved payslips and Bank Advice keep the bank details used that month.',
-    icon: WalletCards,
   },
   {
     title: 'Safer Records',

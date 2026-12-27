@@ -31,14 +31,11 @@ const expectedSiteUrl = 'https://www.mastersuiteapp.net/';
 const expectedTitle =
   'MasterSuite | Free School Management Software for Schools';
 const expectedHighlights = [
-  'Tick who is present, then save. Mark many days at once from a calendar, and set holidays and mid-term breaks once for the whole school.',
-  'Report cards show days present out of the term’s school days, such as 60 / 69. Students added late can be corrected so the whole term can be entered.',
+  'Tick who is present, then save. Mark many days at once from a calendar. Report cards show days present out of the term’s school days, such as 60 / 69.',
   'Administrators are reminded a week before a term ends, and the next term starts on its start date. A new academic year waits until students are promoted.',
-  'Make bills for one student, a class or the whole school in A4 or A5. Choose what each student pays for. Money still owed is added to the bill.',
-  'Use the scale your school wants, including 1 to 9 and competency bands. Only Administrators can change it.',
-  'Marks not entered show a dash, not zero. Promotion shows only on third term reports, and teachers can correct saved marks using the Excel sheet.',
+  'Make next term’s bills for one student, a class or the whole school in A4 or A5. Choose what each student pays for. Old debts and credits are carried forward.',
+  'Use your own grading scale, including 1 to 9. Marks not entered show a dash, not zero. Promotion shows only on third term reports.',
   'New mocks use four core subjects plus the best two others. Predictions and SHS Placement wait until there are enough results.',
-  'Old debts and credits follow each student into the next term. Approved payslips and Bank Advice keep the bank details used that month.',
   'Set a daily backup to a USB drive or synced folder. MasterSuite warns you before unsaved work is lost, and staff see only the pages they can use.',
 ];
 const browser = await chromium.launch({
