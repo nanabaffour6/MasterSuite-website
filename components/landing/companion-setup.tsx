@@ -4,12 +4,12 @@ const steps = [
   {
     title: 'Install the Desktop Host',
     icon: Monitor,
-    body: 'Install MasterSuite Desktop 1.1.0 on the school’s authorised Windows computer. Create and verify a backup of existing school data before upgrading.',
+    body: 'Install MasterSuite Desktop 1.1.1 on the school’s authorised Windows computer. Create and verify a backup of existing school data before upgrading.',
   },
   {
     title: 'Install the Android APK',
     icon: Smartphone,
-    body: 'Download Companion 1.1.0 using the Android link. Existing users should update in place without uninstalling or clearing app data. If the update is rejected, stop and contact support.',
+    body: 'Download Companion 1.1.1 using the Android link. Existing users should update in place without uninstalling or clearing app data. If the update is rejected, stop and contact support.',
   },
   {
     title: 'Pair with your school',

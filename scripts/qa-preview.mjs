@@ -14,16 +14,16 @@ const viewports = [320, 375, 390, 430, 768, 1024, 1280, 1440];
 const previewUrl =
   process.env.MASTER_SUITE_PREVIEW_URL ?? 'http://127.0.0.1:3000/';
 const expectedDownloadUrl =
-  'https://drive.google.com/file/d/1I4bce4YqXmHB1moYBKS0TyoT-LvOZHee/view?usp=sharing';
+  'https://drive.google.com/file/d/11uG8ucOxGCKhdN1dBZ1B8yeT0hdPbvuV/view?usp=sharing';
 const expectedAndroidUrl =
-  'https://drive.google.com/file/d/16W4SNM7ue70gvFbH_ToNkCuTqpBGFGcv/view?usp=drive_link';
+  'https://drive.google.com/file/d/14c6YYvh6f49_xtJUl3DcUiyn-8BjXi1J/view?usp=sharing';
 const expectedDemoUrl = 'https://youtu.be/wJDEpz_lTFQ';
 const expectedWhatsAppUrl =
   'https://wa.me/233209492966?text=Hello%2C%20I%20am%20interested%20in%20MasterSuite%20for%20my%20school.';
 const officialLogoPath = '/assets/mastersuite-logo.png';
 const expectedRelease = {
-  version: '1.1.0',
-  build: '2026.12.27.02',
+  version: '1.1.1',
+  build: '2026.12.27.03',
   channel: 'Latest update',
   releaseDate: '27 December 2026',
 };
@@ -319,7 +319,7 @@ for (const width of viewports) {
       softwareSchema?.dateModified === '2026-12-17' &&
       softwareSchema?.offers?.price === '0' &&
       softwareSchema?.operatingSystem === 'Windows' &&
-      companionSchema?.softwareVersion === '1.1.0' &&
+      companionSchema?.softwareVersion === '1.1.1' &&
       companionSchema?.downloadUrl === expectedAndroidUrl,
     internalLinksValid: metrics.brokenAnchors.length === 0,
     whatsNewValid:
