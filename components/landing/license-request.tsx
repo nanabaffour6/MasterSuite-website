@@ -37,7 +37,7 @@ type Details = typeof EMPTY_DETAILS;
 type Field = keyof Details;
 type Errors = Partial<Record<Field, string>>;
 type Receipt = {
-  recorded: true;
+  recorded: boolean;
   reference: string;
   duplicate: boolean;
   supportNotified: boolean;
@@ -253,7 +253,7 @@ export function LicenseRequest() {
         );
       }
       if (
-        result.recorded !== true ||
+        (result.recorded !== true && result.supportNotified !== true) ||
         !/^MS-[A-F0-9]{20}$/.test(result.reference ?? '') ||
         typeof result.supportNotified !== 'boolean'
       ) {
@@ -963,7 +963,7 @@ export function LicenseRequest() {
             <p className="mt-2 text-sm leading-6 text-[#526B85]">
               {receipt.confirmationEmail === 'accepted'
                 ? 'We have sent you an email now. If you do not see it, check your spam folder.'
-                : 'Your request is saved, but your confirmation email has not been sent yet. Please write down the reference.'}
+                : 'We have your request, but your confirmation email has not been sent. Please write down the reference.'}
             </p>
             {receipt.canRetryNotifications && (
               <div className="mt-3">

@@ -318,18 +318,43 @@ void test('method, origin, content type, honeypot, unknown fields and oversized 
     413,
   );
 });
-void test('Redis failure cannot produce success or send email', async () => {
-  const failing = makeHandler({
-    clientFactory: () => ({
-      isOpen: false,
-      connect: async () => {
-        throw Error('offline');
+void test('without storage the owner is still emailed, limits hold and nothing is claimed as saved', async () => {
+  for (const options of [
+    { env: { ...env, REDIS_URL: '' } },
+    {
+      clientFactory: () => ({
+        isOpen: false,
+        connect: async () => {
+          throw Error('offline');
+        },
+      }),
+    },
+  ]) {
+    const sent = [];
+    const direct = makeHandler({
+      ...options,
+      fetcher: async (url, request) => {
+        sent.push(JSON.parse(request.body));
+        return mode === 'all-fail'
+          ? Response.json({}, { status: 500 })
+          : Response.json({ id: 'x' });
       },
-    }),
-  });
-  const res = await invoke(valid, { handler: failing });
-  assert.equal(res.statusCode, 503);
-  assert.equal(calls.length, 0);
+    });
+    const res = await invoke(valid, { handler: direct });
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.recorded, false);
+    assert.equal(res.body.supportNotified, true);
+    assert.equal(sent[0].to[0], 'support@mastersuiteapp.net');
+    assert.equal(sent.length, 2);
+    mode = 'all-fail';
+    const failed = await invoke(valid, { handler: direct });
+    assert.equal(failed.statusCode, 503);
+    assert.equal(sent.length, 3, 'no confirmation when the owner has no email');
+    mode = 'success';
+    await invoke(valid, { handler: direct });
+    const stopped = await invoke(valid, { handler: direct });
+    assert.equal(stopped.statusCode, 429);
+  }
 });
 void test('unconfirmed durable write produces no success or email', async () => {
   const failing = makeHandler({
@@ -478,19 +503,7 @@ void test('lost durable-write acknowledgement reads back the record and retry do
   assert.equal((await control.keys('license:MS-*')).length, 1);
   assert.equal(accepted.size, 2);
 });
-void test('client construction failure and disabled configuration fail closed', async () => {
-  assert.equal(
-    (
-      await invoke(valid, {
-        handler: makeHandler({
-          clientFactory: () => {
-            throw Error('invalid URL');
-          },
-        }),
-      })
-    ).statusCode,
-    503,
-  );
+void test('disabled configuration fails closed', async () => {
   assert.equal(
     (
       await invoke(valid, {
