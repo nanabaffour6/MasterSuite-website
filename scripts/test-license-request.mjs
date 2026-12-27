@@ -563,6 +563,8 @@ void test('the whole site takes at most 40 new requests a day', async () => {
   await control.set('license:rate:day:2026-12-05', '40');
   const res = await invoke();
   assert.equal(res.statusCode, 429);
+  assert(!/limit|resend|today/i.test(res.body.message));
+  assert(/WhatsApp/.test(res.body.message));
   assert.equal(calls.length, 0);
   assert.equal((await control.keys('license:MS-*')).length, 0);
 });

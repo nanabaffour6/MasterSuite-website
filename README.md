@@ -10,7 +10,7 @@ The public website of MasterSuite (React and Vite, hosted on Vercel).
 - `REDIS_URL`: the storage for saved copies and limits.
 - `LICENSE_REQUEST_ENABLED`: `true` to accept requests.
 
-If one is missing, or anything fails, the form tells the school that nothing was sent and offers WhatsApp or email.
+If one is missing, or anything fails, the form tells the school that nothing was sent and offers WhatsApp. It never says why.
 
 Saved copies are kept for 30 days and encrypted with a key made from `RESEND_API_KEY`. After that key is changed, older copies cannot be read. The emails are not affected.
 

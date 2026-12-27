@@ -10,7 +10,6 @@ import {
   FilePlus2,
   KeyRound,
   LoaderCircle,
-  Mail,
   MessageCircle,
   RefreshCw,
   X,
@@ -62,31 +61,27 @@ const placeholders: Partial<Record<Field, string>> = {
 };
 
 // Shown whenever we were not emailed, with everything already written out.
-function OtherWays({ details, title }: { details: Details; title: string }) {
+function WhatsAppButton({
+  details,
+  title,
+}: {
+  details: Details;
+  title: string;
+}) {
   const text = [title, '', ...requestLines(details)].join('\n');
-  const style = cn(
-    'inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#A9BED4] bg-white px-4 text-sm font-bold text-[#062B55] hover:bg-[#EFF8FF]',
-    focusStyle,
-  );
   return (
-    <div className="mt-3 flex flex-wrap gap-2">
-      <a
-        className={style}
-        target="_blank"
-        rel="noopener noreferrer"
-        href={`https://wa.me/${MASTER_SUITE_WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`}
-      >
-        <MessageCircle aria-hidden="true" className="size-4" />
-        Send on WhatsApp
-      </a>
-      <a
-        className={style}
-        href={`${MASTER_SUITE_SUPPORT_MAILTO}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}`}
-      >
-        <Mail aria-hidden="true" className="size-4" />
-        Send by email
-      </a>
-    </div>
+    <a
+      className={cn(
+        'mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0B7A3E] px-5 text-sm font-bold text-white hover:bg-[#086232]',
+        focusStyle,
+      )}
+      target="_blank"
+      rel="noopener noreferrer"
+      href={`https://wa.me/${MASTER_SUITE_WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`}
+    >
+      <MessageCircle aria-hidden="true" className="size-4" />
+      Send on WhatsApp
+    </a>
   );
 }
 
@@ -593,21 +588,24 @@ export function LicenseRequest() {
             <div
               ref={feedback}
               tabIndex={-1}
-              role={message ? 'alert' : undefined}
+              role={message || notSent ? 'alert' : undefined}
               className={cn(
                 'outline-none',
-                message &&
+                (message || notSent) &&
                   'mb-5 rounded-lg border border-[#E8C2BE] bg-[#FFF8F7] p-4 text-sm text-[#8B241C]',
               )}
             >
-              {message && <p className="font-semibold">{message}</p>}
+              {message && !notSent && (
+                <p className="font-semibold">{message}</p>
+              )}
               {notSent && (
                 <>
+                  <p className="font-semibold">Your request was not sent.</p>
                   <p className="mt-1">
-                    Your request was not sent. What you typed is still here. Try
-                    again, or send it to us in one of these ways:
+                    Please send it to us on WhatsApp instead. Your details are
+                    already written in the message.
                   </p>
-                  <OtherWays
+                  <WhatsAppButton
                     details={details}
                     title="MasterSuite licence request"
                   />
@@ -877,18 +875,19 @@ export function LicenseRequest() {
               <p className="mt-3 text-sm leading-6 text-[#526B85]">
                 This request was already recorded. The same reference is shown
                 below; no second request was created. If you need to change it,
-                send us a message:
+                message us on WhatsApp:
               </p>
             )}
             {!receipt.supportNotified && (
               <p className="mt-3 rounded-lg border border-[#F0C36B] bg-[#FFF8E6] p-3 text-sm leading-6 text-[#5C4300]">
-                Your request is saved, but the email to MasterSuite Support did
-                not go through. Please also send it in one of these ways:
+                Your request is saved, but we may not see it quickly. Please
+                also send it to us on WhatsApp. Your details are already written
+                in the message.
               </p>
             )}
             {(receipt.duplicate || !receipt.supportNotified) &&
               submitted.current && (
-                <OtherWays
+                <WhatsAppButton
                   details={submitted.current}
                   title={`MasterSuite licence request ${receipt.reference}`}
                 />
