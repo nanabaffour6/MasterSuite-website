@@ -60,7 +60,7 @@ export function UpgradeNotice() {
         Already using MasterSuite?
       </p>
       <p className="mt-1 text-sm leading-6 text-[#DCEFFF]">
-        Create and verify a school-data backup before upgrading to Build {MASTER_SUITE_BUILD}. Follow the normal in-place upgrade process; do not delete existing school records.
+        Create and verify a school-data backup before upgrading to Build {MASTER_SUITE_BUILD}. Close MasterSuite on every computer, then update the main (Host) computer first and the others after. Do not uninstall MasterSuite or delete school records.
       </p>
       <p className="mt-2 text-sm leading-6 text-[#DCEFFF]">
         This Windows installer is not digitally signed. Download it only from

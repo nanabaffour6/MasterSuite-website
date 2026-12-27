@@ -1,5 +1,5 @@
 export const MASTER_SUITE_DOWNLOAD_URL =
-  'https://drive.google.com/file/d/1uW9Qr5tHz7qS-jPmhHEnenvWNsC_Vg0d/view?usp=sharing';
+  'https://drive.google.com/file/d/1I4bce4YqXmHB1moYBKS0TyoT-LvOZHee/view?usp=sharing';
 
 export const MASTER_SUITE_COMPANION_DOWNLOAD_URL =
   'https://drive.google.com/file/d/16W4SNM7ue70gvFbH_ToNkCuTqpBGFGcv/view?usp=drive_link';
@@ -9,17 +9,17 @@ export const MASTER_SUITE_COMPANION_SHA256 =
   '1e4f4d9893fceed13a1c8e7f236b32bbded07ea3208961bf415ee4f005e0d0f0';
 export const MASTER_SUITE_COMPANION_CHANNEL = 'Preview / testing release';
 export const MASTER_SUITE_INSTALLER_FILENAME =
-  'MasterSuite-Setup-1.1.0-Build-2026.12.17.01.exe';
+  'MasterSuite-Setup-1.1.0-Build-2026.12.27.02.exe';
 export const MASTER_SUITE_INSTALLER_SHA256 =
-  '1595f3e98b290506e01367b14869f0aa16df7a84defdc0fb04be4b3f7e00e972';
+  '1f03cfdd907f10c15513ec801020ba2568db0f2118fa1fab3b3c830888d6f685';
 
 export const MASTER_SUITE_DEMO_URL = 'https://youtu.be/O2poPsuxCUA';
 
 export const MASTER_SUITE_VERSION = '1.1.0';
-export const MASTER_SUITE_BUILD = '2026.12.17.01';
+export const MASTER_SUITE_BUILD = '2026.12.27.02';
 export const MASTER_SUITE_CHANNEL = 'Latest update';
-export const MASTER_SUITE_RELEASE_DATE = '17 December 2026';
-export const MASTER_SUITE_RELEASE_DATE_ISO = '2026-12-17';
+export const MASTER_SUITE_RELEASE_DATE = '27 December 2026';
+export const MASTER_SUITE_RELEASE_DATE_ISO = '2026-12-27';
 export const MASTER_SUITE_SITE_URL = 'https://www.mastersuiteapp.net/';
 
 export const MASTER_SUITE_SUPPORT_EMAIL = 'support@mastersuiteapp.net';

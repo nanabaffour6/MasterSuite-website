@@ -14,7 +14,7 @@ const viewports = [320, 375, 390, 430, 768, 1024, 1280, 1440];
 const previewUrl =
   process.env.MASTER_SUITE_PREVIEW_URL ?? 'http://127.0.0.1:3000/';
 const expectedDownloadUrl =
-  'https://drive.google.com/file/d/1uW9Qr5tHz7qS-jPmhHEnenvWNsC_Vg0d/view?usp=sharing';
+  'https://drive.google.com/file/d/1I4bce4YqXmHB1moYBKS0TyoT-LvOZHee/view?usp=sharing';
 const expectedAndroidUrl =
   'https://drive.google.com/file/d/16W4SNM7ue70gvFbH_ToNkCuTqpBGFGcv/view?usp=drive_link';
 const expectedDemoUrl = 'https://youtu.be/O2poPsuxCUA';
@@ -23,23 +23,23 @@ const expectedWhatsAppUrl =
 const officialLogoPath = '/assets/mastersuite-logo.png';
 const expectedRelease = {
   version: '1.1.0',
-  build: '2026.12.17.01',
+  build: '2026.12.27.02',
   channel: 'Latest update',
-  releaseDate: '17 December 2026',
+  releaseDate: '27 December 2026',
 };
 const expectedSiteUrl = 'https://www.mastersuiteapp.net/';
 const expectedTitle =
   'MasterSuite | Free School Management Software for Schools';
 const expectedHighlights = [
-  "Assessment components are separated from historical definitions to help prevent repeated CAT columns and incorrect combined totals.",
-  "Administrators can preview and recover an affected assessment configuration in Assessment Setup, with a safety backup and audit trail. Unverified records remain protected.",
-  "Original marks, genuine zeros and saved results are preserved. Conflicting historical values remain available for review rather than being silently combined.",
-  "Enter authorised raw examination marks when the marking configuration is verified. The weighted score is calculated in a separate box without changing saved class scores.",
-  "Use the Host’s intended assessment configuration, with separate historical evidence and protection for pending offline work on the updated Android app.",
-  "Record attendance for selected learners and eligible unmarked school dates in Daily Register. Preview the selection before saving; previously recorded days are not overwritten.",
-  "Enter each learner’s days present in one table. MasterSuite calculates days absent and attendance percentage using the verified school calendar and enrolment dates.",
-  "Daily, bulk and direct term attendance feed the existing report field. Saved direct totals take priority without double counting; protected report editions remain unchanged.",
-  "Print standard and class bills with cleaner A5 spacing and no Thank You closing. Payment instructions and totals remain, and longer bills can continue onto additional pages.",
+  'Tick who is present, then save. Mark many days at once from a calendar, and set holidays and mid-term breaks once for the whole school.',
+  'Report cards show days present out of the term’s school days, such as 60 / 69. Students added late can be corrected so the whole term can be entered.',
+  'Administrators are reminded a week before a term ends, and the next term starts on its start date. A new academic year waits until students are promoted.',
+  'Make bills for one student, a class or the whole school in A4 or A5. Choose what each student pays for. Money still owed is added to the bill.',
+  'Use the scale your school wants, including 1 to 9 and competency bands. Only Administrators can change it.',
+  'Marks not entered show a dash, not zero. Promotion shows only on third term reports, and teachers can correct saved marks using the Excel sheet.',
+  'New mocks use four core subjects plus the best two others. Predictions and SHS Placement wait until there are enough results.',
+  'Old debts and credits follow each student into the next term. Approved payslips and Bank Advice keep the bank details used that month.',
+  'Set a daily backup to a USB drive or synced folder. MasterSuite warns you before unsaved work is lost, and staff see only the pages they can use.',
 ];
 const browser = await chromium.launch({
   headless: true,

@@ -20,13 +20,13 @@ const features = [
   },
   {
     title: 'Fees & Finance',
-    body: 'Manage fees, payments, balances and receipts. Print individual or class bills in A4 and A5.',
+    body: 'Manage fees, payments, balances and receipts. Print next term’s bills for a student, a class or the whole school in A4 or A5.',
     icon: CreditCard,
     tone: 'text-[#089B72] bg-[#E6FAF2]',
   },
   {
     title: 'Attendance',
-    body: 'Record daily attendance, mark eligible unrecorded dates in bulk or enter term attendance for reports. Manage staff attendance separately.',
+    body: 'Tick who is present each day, mark many days from a calendar or enter term attendance for reports. Manage staff attendance separately.',
     icon: CalendarCheck2,
     tone: 'text-[#087DE2] bg-[#EDF7FF]',
   },
