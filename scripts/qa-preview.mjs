@@ -23,9 +23,9 @@ const expectedWhatsAppUrl =
 const officialLogoPath = '/assets/mastersuite-logo.png';
 const expectedRelease = {
   version: '1.1.1',
-  build: '2026.12.27.03',
+  build: '2026.12.28.01',
   channel: 'Latest update',
-  releaseDate: '27 December 2026',
+  releaseDate: '28 December 2026',
 };
 const expectedSiteUrl = 'https://www.mastersuiteapp.net/';
 const expectedTitle =
@@ -33,10 +33,10 @@ const expectedTitle =
 const expectedHighlights = [
   'Tick who is present, then save. Mark many days at once from a calendar. Report cards show days present out of the term’s school days, such as 60 / 69.',
   'Approved payslips and the Bank Advice keep the bank details used that month, even when a staff member changes bank later.',
-  'Make next term’s bills for one student, a class or the whole school in A4 or A5. Choose what each student pays for. Old debts and credits are carried forward.',
-  'Use your own grading scale, including 1 to 9. Marks not entered show a dash, not zero. Promotion shows only on third term reports.',
+  'Make next term’s bills for one student, a class or the whole school. Choose what each student pays for. See the full fee, the discount and what is left to pay.',
+  'Use your own grading scale, including 1 to 9. Marks not entered show a dash, not zero. Print the broadsheet on A4 or A3, and certificates in four designs.',
   'New mocks use four core subjects plus the best two others. Predictions and SHS Placement wait until there are enough results.',
-  'Set a daily backup to a USB drive or synced folder. MasterSuite warns you before unsaved work is lost, and staff see only the pages they can use.',
+  'Set a daily backup to a USB drive or synced folder. Moving to a new computer? Click Restore from Backup on the first screen.',
 ];
 const browser = await chromium.launch({
   headless: true,

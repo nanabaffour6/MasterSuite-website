@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CirclePlay } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -18,6 +18,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { MASTER_SUITE_HOW_TO_URL } from '@/lib/site-config';
 
 const screenshots = [
   {
@@ -66,6 +67,18 @@ export function ScreenshotGallery() {
               <p className="mt-3 max-w-xl text-base leading-7 text-[#526B85] sm:text-lg">
                 Explore the real MasterSuite Module Launcher. Open the preview
                 for a closer look at the school management modules.
+              </p>
+              <a
+                href={MASTER_SUITE_HOW_TO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-[#087DE2] px-5 text-base font-bold text-white outline-none hover:bg-[#062B55] focus-visible:ring-3 focus-visible:ring-[#1688E8]/45"
+              >
+                <CirclePlay aria-hidden="true" className="size-5" />
+                Watch the How-To Videos
+              </a>
+              <p className="mt-2 text-sm leading-6 text-[#526B85]">
+                28 short videos, from your licence to moving to a new computer.
               </p>
             </div>
 
