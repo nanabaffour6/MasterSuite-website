@@ -22,12 +22,12 @@ const releaseHighlights = [
   },
   {
     title: 'Student Bills and Fees',
-    body: 'Make next term’s bills for one student, a class or the whole school. Choose what each student pays for. See the full fee, the discount and what is left to pay.',
+    body: 'Make next term’s bills for one student, a class or the whole school in A4 or A5. Choose what each student pays for. Old debts and credits are carried forward.',
     icon: ReceiptText,
   },
   {
     title: 'Clearer Marks and Report Cards',
-    body: 'Use your own grading scale, including 1 to 9. Marks not entered show a dash, not zero. Print the broadsheet on A4 or A3, and certificates in four designs.',
+    body: 'Use your own grading scale, including 1 to 9. Marks not entered show a dash, not zero. Promotion shows only on third term reports.',
     icon: FileSpreadsheet,
   },
   {
@@ -37,7 +37,7 @@ const releaseHighlights = [
   },
   {
     title: 'Safer Records',
-    body: 'Set a daily backup to a USB drive or synced folder. Moving to a new computer? Click Restore from Backup on the first screen.',
+    body: 'Set a daily backup to a USB drive or synced folder. MasterSuite warns you before unsaved work is lost, and staff see only the pages they can use.',
     icon: ShieldCheck,
   },
 ] as const;

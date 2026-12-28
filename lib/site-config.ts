@@ -1,5 +1,5 @@
 export const MASTER_SUITE_DOWNLOAD_URL =
-  'https://drive.google.com/file/d/11uG8ucOxGCKhdN1dBZ1B8yeT0hdPbvuV/view?usp=sharing';
+  'https://drive.google.com/file/d/1EpUBBwaRBI-F21Gu_rJDHM9QdGojBkWi/view?usp=sharing';
 
 export const MASTER_SUITE_COMPANION_DOWNLOAD_URL =
   'https://drive.google.com/file/d/14c6YYvh6f49_xtJUl3DcUiyn-8BjXi1J/view?usp=sharing';
