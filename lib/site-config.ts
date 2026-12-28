@@ -2,11 +2,11 @@ export const MASTER_SUITE_DOWNLOAD_URL =
   'https://drive.google.com/file/d/1EpUBBwaRBI-F21Gu_rJDHM9QdGojBkWi/view?usp=sharing';
 
 export const MASTER_SUITE_COMPANION_DOWNLOAD_URL =
-  'https://drive.google.com/file/d/14c6YYvh6f49_xtJUl3DcUiyn-8BjXi1J/view?usp=sharing';
+  'https://drive.google.com/file/d/1Yla69aULRCCjpPzQQgoyZqIbzOjnx9hk/view?usp=sharing';
 export const MASTER_SUITE_COMPANION_VERSION = '1.1.1';
-export const MASTER_SUITE_COMPANION_VERSION_CODE = 13;
+export const MASTER_SUITE_COMPANION_VERSION_CODE = 14;
 export const MASTER_SUITE_COMPANION_SHA256 =
-  'a48b0622562607b4191058aad7055473c5236a770567b1d326bc429c9cc94f30';
+  '8e0e8ecd955c1c0004d9622d9ca4f1303da60f82dae432c07d9578b3a729f9c6';
 export const MASTER_SUITE_COMPANION_CHANNEL = 'Preview / testing release';
 export const MASTER_SUITE_INSTALLER_FILENAME =
   'MasterSuite-Setup-1.1.1-Build-2026.12.28.01.exe';
