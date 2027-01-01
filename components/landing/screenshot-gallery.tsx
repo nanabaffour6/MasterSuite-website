@@ -78,7 +78,7 @@ export function ScreenshotGallery() {
                 Watch the How-To Videos
               </a>
               <p className="mt-2 text-sm leading-6 text-[#526B85]">
-                28 short videos, from your licence to moving to a new computer.
+                34 short videos, from getting your licence to alerting parents.
               </p>
             </div>
 
