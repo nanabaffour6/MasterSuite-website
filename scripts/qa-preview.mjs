@@ -14,7 +14,7 @@ const viewports = [320, 375, 390, 430, 768, 1024, 1280, 1440];
 const previewUrl =
   process.env.MASTER_SUITE_PREVIEW_URL ?? 'http://127.0.0.1:3000/';
 const expectedDownloadUrl =
-  'https://drive.google.com/file/d/1EpUBBwaRBI-F21Gu_rJDHM9QdGojBkWi/view?usp=sharing';
+  'https://drive.google.com/file/d/1iurb8EA-2aaw-68aEZmENZORMDMR2UdA/view?usp=sharing';
 const expectedAndroidUrl =
   'https://drive.google.com/file/d/1Yla69aULRCCjpPzQQgoyZqIbzOjnx9hk/view?usp=sharing';
 const expectedDemoUrl = 'https://youtu.be/wJDEpz_lTFQ';
@@ -23,9 +23,9 @@ const expectedWhatsAppUrl =
 const officialLogoPath = '/assets/mastersuite-logo.png';
 const expectedRelease = {
   version: '1.1.1',
-  build: '2026.12.28.01',
+  build: '2026.12.31.02',
   channel: 'Latest update',
-  releaseDate: '28 December 2026',
+  releaseDate: '1 January 2027',
 };
 const expectedSiteUrl = 'https://www.mastersuiteapp.net/';
 const expectedTitle =
