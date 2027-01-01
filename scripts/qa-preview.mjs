@@ -31,11 +31,11 @@ const expectedSiteUrl = 'https://www.mastersuiteapp.net/';
 const expectedTitle =
   'MasterSuite | Free School Management Software for Schools';
 const expectedHighlights = [
+  'Make the timetable for the whole school with one button. Teachers come from Teaching Assignments, and no teacher is in two classes at the same time.',
+  'MasterSuite suggests the term’s activities for you to edit. Print the calendar for parents, or let it send them an SMS before each activity.',
   'Tick who is present, then save. Mark many days at once from a calendar. Report cards show days present out of the term’s school days, such as 60 / 69.',
-  'Approved payslips and the Bank Advice keep the bank details used that month, even when a staff member changes bank later.',
   'Make next term’s bills for one student, a class or the whole school in A4 or A5. Choose what each student pays for. Old debts and credits are carried forward.',
   'Use your own grading scale, including 1 to 9. Marks not entered show a dash, not zero. Promotion shows only on third term reports.',
-  'New mocks use four core subjects plus the best two others. Predictions and SHS Placement wait until there are enough results.',
   'Set a daily backup to a USB drive or synced folder. MasterSuite warns you before unsaved work is lost, and staff see only the pages they can use.',
 ];
 const browser = await chromium.launch({

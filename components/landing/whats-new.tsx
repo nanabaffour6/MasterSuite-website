@@ -1,24 +1,29 @@
 import {
   CalendarCheck,
+  CalendarClock,
+  CalendarDays,
   FileSpreadsheet,
-  GraduationCap,
   ReceiptText,
   ShieldCheck,
-  WalletCards,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { MASTER_SUITE_BUILD, MASTER_SUITE_VERSION } from '@/lib/site-config';
 
 const releaseHighlights = [
   {
+    title: 'New Timetable',
+    body: 'Make the timetable for the whole school with one button. Teachers come from Teaching Assignments, and no teacher is in two classes at the same time.',
+    icon: CalendarClock,
+  },
+  {
+    title: 'Academic Calendar',
+    body: 'MasterSuite suggests the term’s activities for you to edit. Print the calendar for parents, or let it send them an SMS before each activity.',
+    icon: CalendarDays,
+  },
+  {
     title: 'Simpler Attendance',
     body: 'Tick who is present, then save. Mark many days at once from a calendar. Report cards show days present out of the term’s school days, such as 60 / 69.',
     icon: CalendarCheck,
-  },
-  {
-    title: 'Reliable Staff Payroll',
-    body: 'Approved payslips and the Bank Advice keep the bank details used that month, even when a staff member changes bank later.',
-    icon: WalletCards,
   },
   {
     title: 'Student Bills and Fees',
@@ -29,11 +34,6 @@ const releaseHighlights = [
     title: 'Clearer Marks and Report Cards',
     body: 'Use your own grading scale, including 1 to 9. Marks not entered show a dash, not zero. Promotion shows only on third term reports.',
     icon: FileSpreadsheet,
-  },
-  {
-    title: 'Better Mock and BECE Results',
-    body: 'New mocks use four core subjects plus the best two others. Predictions and SHS Placement wait until there are enough results.',
-    icon: GraduationCap,
   },
   {
     title: 'Safer Records',
