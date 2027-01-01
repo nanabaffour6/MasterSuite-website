@@ -77,9 +77,6 @@ export function ScreenshotGallery() {
                 <CirclePlay aria-hidden="true" className="size-5" />
                 Watch the How-To Videos
               </a>
-              <p className="mt-2 text-sm leading-6 text-[#526B85]">
-                34 short videos, from getting your licence to alerting parents.
-              </p>
             </div>
 
             <Carousel
